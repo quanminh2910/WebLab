@@ -43,8 +43,8 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Massage, Facials &amp; Nail Care | Spa &amp; Beauty Center</title>
-    <meta name="description" content="Compare massage, facial, wellness, and nail treatments by price and duration. Choose a specialist and check appointment times at Spa &amp; Beauty Center.">
+    <title>Massage, Facials &amp; Nail Care | Mây Spa</title>
+    <meta name="description" content="Compare massage, facial, wellness, and nail treatments by price and duration. Choose a specialist and check appointment times at Mây Spa.">
     <?php if ($catalogError !== null || $query !== '' || $selectedCategory !== 'all'): ?>
         <meta name="robots" content="noindex">
     <?php endif; ?>

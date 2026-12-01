@@ -77,7 +77,7 @@ require __DIR__ . '/../components/management_header.php';
 ?>
 <section class="auth-panel management-panel mx-auto" aria-labelledby="login-heading">
     <h1 id="login-heading">Log In</h1>
-    <p class="text-muted">Welcome back to Spa &amp; Beauty Center.</p>
+    <p class="text-muted">Welcome back to Mây Spa.</p>
     <?php if ($flashMessage !== null): ?><div class="alert alert-info" role="status"><?= escapeHtml($flashMessage) ?></div><?php endif; ?>
     <?php if ($errorMessage !== null): ?><div class="alert alert-danger" role="alert"><?= escapeHtml($errorMessage) ?></div><?php endif; ?>
     <?php if ($errors !== []): ?><div class="alert alert-danger" role="alert">Please correct the highlighted fields.</div><?php endif; ?>

@@ -29,7 +29,7 @@ $isLocalVisitor = isLocalRequest();
                     width="48"
                     height="48"
                 >
-                <span>Spa &amp; Beauty Center</span>
+                <span>Mây Spa</span>
             </a>
 
             <button

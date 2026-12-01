@@ -66,7 +66,7 @@ require __DIR__ . '/../components/management_header.php';
 ?>
 <section class="auth-panel management-panel mx-auto" aria-labelledby="register-heading">
     <h1 id="register-heading">Create an Account</h1>
-    <p class="text-muted">Join Spa &amp; Beauty Center and access your personal dashboard.</p>
+    <p class="text-muted">Join Mây Spa and access your personal dashboard.</p>
     <?php if ($errorMessage !== null): ?>
         <div class="alert alert-danger" role="alert"><?= escapeHtml($errorMessage) ?></div>
     <?php endif; ?>
