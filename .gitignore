@@ -1,6 +1,7 @@
 # Machine-specific editor settings
 /.vscode/
 /.idea/
+/.claude/settings.local.json
 
 # Local environment files and private configuration overrides
 .env

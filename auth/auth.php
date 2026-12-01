@@ -3,11 +3,6 @@
 require_once __DIR__ . '/session.php';
 require_once __DIR__ . '/../includes/services.php';
 
-function isLocalRequest(): bool
-{
-    return in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1', '::ffff:127.0.0.1'], true);
-}
-
 function currentUser(): ?array
 {
     startSpaSession();

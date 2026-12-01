@@ -15,7 +15,6 @@ $isHomePage = $currentPage === 'index.php';
 $catalogHref = $isHomePage ? '' : '../public/index.php';
 $isItemPage = $currentPage === 'item_details.php';
 $isManagementPage = in_array($currentPage, ['manage_services.php', 'service_form.php', 'delete_service.php'], true);
-$isLocalVisitor = isLocalRequest();
 ?>
 <a class="skip-link visually-hidden-focusable" href="#main-content">Skip to main content</a>
 <header>
@@ -73,7 +72,7 @@ $isLocalVisitor = isLocalRequest();
                             Contact
                         </a>
                     </li>
-                    <?php if ($isLocalVisitor && ($navigationUser['role'] ?? null) === 'admin'): ?>
+                    <?php if (($navigationUser['role'] ?? null) === 'admin'): ?>
                         <li class="nav-item">
                             <a class="nav-link<?= $isManagementPage ? ' active' : '' ?>"
                                <?= $isManagementPage ? 'aria-current="page"' : '' ?>

@@ -5,13 +5,6 @@ require_once __DIR__ . '/../auth/auth.php';
 
 function requireManagementAccess(): void
 {
-    // Keep the local-development restriction as well as administrator authentication.
-    if (PHP_SAPI !== 'cli' && !isLocalRequest()) {
-        http_response_code(403);
-        header('Content-Type: text/plain; charset=UTF-8');
-        exit('Service management is available only on this computer during local development.');
-    }
-
     try {
         requireAdministrator();
     } catch (PDOException | RuntimeException $error) {
