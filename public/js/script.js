@@ -212,3 +212,12 @@ document.addEventListener("DOMContentLoaded", function () {
         }, 2500);
     });
 });
+
+// Ask before running an action button marked with data-confirm (e.g. cancelling a booking).
+// Inline onclick handlers are blocked by the site's Content Security Policy, so this lives here.
+document.addEventListener("click", function (event) {
+    const button = event.target.closest("[data-confirm]");
+    if (button && !window.confirm(button.dataset.confirm)) {
+        event.preventDefault();
+    }
+});

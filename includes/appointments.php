@@ -50,6 +50,53 @@ function appointmentsForUser(int $userId, DateTimeImmutable $now): array
     return $statement->fetchAll();
 }
 
+const APPOINTMENT_STATUSES = ['booked', 'completed', 'cancelled'];
+
+// Administrator list. $status is 'all' or one of APPOINTMENT_STATUSES; $date is '' or 'Y-m-d'.
+function allAppointments(string $status, string $date): array
+{
+    $sql = 'SELECT a.id, a.starts_at, a.ends_at, a.status,
+                   u.full_name AS customer_name, u.email AS customer_email,
+                   s.name AS service_name, st.name AS staff_name
+            FROM appointments a
+            JOIN users u ON u.id = a.user_id
+            JOIN services s ON s.id = a.service_id
+            JOIN staff st ON st.id = a.staff_id';
+    $conditions = [];
+    $parameters = [];
+    if ($status !== 'all') {
+        $conditions[] = 'a.status = ?';
+        $parameters[] = $status;
+    }
+    if ($date !== '') {
+        $conditions[] = 'DATE(a.starts_at) = ?';
+        $parameters[] = $date;
+    }
+    if ($conditions !== []) {
+        $sql .= ' WHERE ' . implode(' AND ', $conditions);
+    }
+    $statement = databaseConnection()->prepare($sql . ' ORDER BY a.starts_at DESC, a.id DESC');
+    $statement->execute($parameters);
+    return $statement->fetchAll();
+}
+
+// Business rule: only booked appointments change status. A visit can be marked
+// completed once it has started, and cancelled only before it starts.
+function updateAppointmentStatus(int $appointmentId, string $newStatus): bool
+{
+    $timeRule = match ($newStatus) {
+        'completed' => 'starts_at <= ?',
+        'cancelled' => 'starts_at > ?',
+        default => throw new InvalidArgumentException('Choose a valid appointment status.'),
+    };
+    $statement = databaseConnection()->prepare(
+        "UPDATE appointments SET status = ?
+         WHERE id = ? AND status = 'booked' AND $timeRule"
+    );
+    $statement->execute([$newStatus, $appointmentId, spaLocalNow()->format('Y-m-d H:i:s')]);
+    return $statement->rowCount() === 1;
+}
+
 function cancelAppointment(int $userId, int $appointmentId): bool
 {
     $statement = databaseConnection()->prepare(

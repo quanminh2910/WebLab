@@ -71,7 +71,7 @@ require __DIR__ . '/../components/management_header.php';
                     <th scope="row"><?= escapeHtml($appointment['service_name']) ?></th>
                     <td><?= escapeHtml($appointment['staff_name']) ?></td>
                     <td><?= $start->format('D, j M Y') ?><br><?= $start->format('H:i') ?>–<?= escapeHtml(substr($appointment['ends_at'], 11, 5)) ?></td>
-                    <td><?= $appointment['status'] === 'cancelled' ? 'Cancelled' : 'Booked' ?></td>
+                    <td><?= ucfirst($appointment['status']) ?></td>
                     <td>
                         <?php if ($appointment['upcoming']): ?>
                             <details>

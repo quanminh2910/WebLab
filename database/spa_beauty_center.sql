@@ -216,3 +216,17 @@ WHERE (st.id = 1 AND @seed_staff_massage AND days.weekday_number BETWEEN 1 AND 6
    OR (st.id = 4 AND @seed_staff_nails AND days.weekday_number BETWEEN 3 AND 7);
 
 COMMIT;
+
+-- Personal Assignment: administrators can mark past visits as completed.
+-- MODIFY is safe to re-run and keeps existing 'booked' and 'cancelled' rows.
+ALTER TABLE appointments
+    MODIFY status ENUM('booked', 'completed', 'cancelled') NOT NULL DEFAULT 'booked';
+
+-- Personal Assignment: messages sent from the public Contact page.
+CREATE TABLE IF NOT EXISTS contact_messages (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(254) NOT NULL,
+    message TEXT NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

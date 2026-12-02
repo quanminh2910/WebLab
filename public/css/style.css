@@ -442,6 +442,7 @@ h5,
 }
 
 [data-theme="dark"] .card .fw-bold,
+[data-theme="dark"] .specialist-role,
 [data-theme="dark"] .detail-price {
     color: #f0b4cf;
 }
@@ -546,4 +547,41 @@ h5,
     .favorite-button {
         transition: none;
     }
+}
+
+/* Specialists page */
+.specialist-photo {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--spa-accent);
+}
+
+.specialist-role {
+    color: var(--spa-primary);
+    font-weight: 600;
+}
+
+/* About and Contact pages */
+.info-panel {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background-color: #fff;
+    border: 1px solid var(--spa-accent);
+    border-radius: 1rem;
+}
+
+.info-panel h2,
+.info-panel h3,
+.info-panel dt {
+    color: var(--spa-heading);
+}
+
+.info-panel dd {
+    margin-bottom: 1rem;
+}
+
+[data-theme="dark"] .info-panel {
+    background-color: #292126;
+    border-color: #3a2e34;
 }

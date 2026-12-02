@@ -63,20 +63,47 @@ $isManagementPage = in_array($currentPage, ['manage_services.php', 'service_form
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link<?= $currentPage === 'specialists.php' ? ' active' : '' ?>"
+                           <?= $currentPage === 'specialists.php' ? 'aria-current="page"' : '' ?>
+                           href="../public/specialists.php">Specialists</a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" href="<?= $catalogHref ?>#service-search-input">
                             Search
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#contact">
-                            Contact
-                        </a>
+                        <a class="nav-link<?= $currentPage === 'about.php' ? ' active' : '' ?>"
+                           <?= $currentPage === 'about.php' ? 'aria-current="page"' : '' ?>
+                           href="../public/about.php">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link<?= $currentPage === 'contact.php' ? ' active' : '' ?>"
+                           <?= $currentPage === 'contact.php' ? 'aria-current="page"' : '' ?>
+                           href="../public/contact.php">Contact</a>
                     </li>
                     <?php if (($navigationUser['role'] ?? null) === 'admin'): ?>
-                        <li class="nav-item">
-                            <a class="nav-link<?= $isManagementPage ? ' active' : '' ?>"
-                               <?= $isManagementPage ? 'aria-current="page"' : '' ?>
-                               href="../public/manage_services.php">Manage Services</a>
+                        <?php
+                        // Admin pages are grouped in one dropdown to keep the menu short.
+                        $adminLinks = [
+                            'manage_services.php' => 'Manage Services',
+                            'manage_appointments.php' => 'Manage Appointments',
+                            'manage_messages.php' => 'Contact Messages',
+                        ];
+                        $isAdminPage = $isManagementPage || isset($adminLinks[$currentPage]);
+                        ?>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle<?= $isAdminPage ? ' active' : '' ?>" href="#"
+                               role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <?php foreach ($adminLinks as $file => $label): ?>
+                                    <li>
+                                        <a class="dropdown-item<?= $currentPage === $file ? ' active' : '' ?>"
+                                           <?= $currentPage === $file ? 'aria-current="page"' : '' ?>
+                                           href="../public/<?= $file ?>"><?= $label ?></a>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
                         </li>
                     <?php endif; ?>
                     <?php if ($navigationUser !== null): ?>

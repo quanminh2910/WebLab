@@ -54,14 +54,16 @@ require __DIR__ . '/../components/management_header.php';
         </dl>
         <h3 class="h5">Your Permissions</h3>
         <?php if ($authenticatedUser['role'] === 'admin'): ?>
-            <p>You can view your account and add, edit, or delete services.</p>
+            <p>You can view your account, add, edit, or delete services, and manage all customer appointments.</p>
         <?php else: ?>
             <p>You can explore services, book appointments, and cancel your upcoming visits.</p>
         <?php endif; ?>
         <div class="management-actions mt-4">
             <a href="index.php#items" class="btn btn-primary">Explore Services</a>
             <a href="my_appointments.php" class="btn btn-outline-primary">My Appointments</a>
-            <?php if ($authenticatedUser['role'] === 'admin'): ?><a href="manage_services.php" class="btn btn-outline-primary">Manage Services</a><?php endif; ?>
+            <?php if ($authenticatedUser['role'] === 'admin'): ?><a href="manage_services.php" class="btn btn-outline-primary">Manage Services</a>
+                <a href="manage_appointments.php" class="btn btn-outline-primary">Manage Appointments</a>
+                <a href="manage_messages.php" class="btn btn-outline-primary">Contact Messages</a><?php endif; ?>
             <form method="post" action="logout.php" class="m-0">
                 <input type="hidden" name="csrf_token" value="<?= escapeHtml($token) ?>">
                 <button type="submit" class="btn btn-outline-secondary">Log Out</button>
