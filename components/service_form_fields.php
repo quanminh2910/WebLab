@@ -25,7 +25,7 @@ $fields = [
 <?php if ($categories === [] || $images === []): ?>
     <div class="alert alert-warning" role="status">A category and a service photograph must be available before you can save a service.</div>
 <?php endif; ?>
-<form class="management-panel management-form p-4" method="post">
+<form class="management-panel management-form p-4" method="post" data-validate>
     <input type="hidden" name="csrf_token" value="<?= escapeHtml(csrfToken()) ?>">
     <div class="row g-3">
         <?php foreach ($fields as $field => [$label, $type, $limit, $help]): ?>
@@ -54,6 +54,7 @@ $fields = [
                            class="form-control<?= $invalid ? ' is-invalid' : '' ?>"
                            value="<?= escapeHtml($values[$field]) ?>"
                            <?php if ($type === 'number'): ?>min="1" max="<?= $limit ?>" step="1"<?php else: ?>maxlength="<?= $limit ?>"<?php endif; ?>
+                           <?php if ($field === 'duration_max_minutes'): ?>data-not-less-than="#duration_min_minutes"<?php endif; ?>
                            <?php if ($field === 'slug'): ?>pattern="[a-z0-9]+(-[a-z0-9]+)*"<?php endif; ?>
                            aria-invalid="<?= $invalid ? 'true' : 'false' ?>"
                            aria-describedby="<?= $field ?>-help <?= $field ?>-error" required>

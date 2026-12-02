@@ -29,6 +29,7 @@ try {
     $errorMessage = 'We could not load your dashboard. Please try again shortly.';
 }
 
+$breadcrumbs = ['My Account' => null];
 require __DIR__ . '/../components/management_header.php';
 ?>
 <div class="management-heading">

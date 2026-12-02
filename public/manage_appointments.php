@@ -53,6 +53,7 @@ try {
 }
 $flashMessage = pullManagementFlash();
 
+$breadcrumbs = ['My Account' => '../public/dashboard.php', 'Manage Appointments' => null];
 require __DIR__ . '/../components/management_header.php';
 ?>
 <div class="management-heading">

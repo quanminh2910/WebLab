@@ -28,6 +28,7 @@ try {
     <?php require_once __DIR__ . '/../components/header.php'; ?>
 
     <main id="main-content" class="container py-5" tabindex="-1">
+        <?php $breadcrumbs = ['Specialists' => null]; require __DIR__ . '/../components/breadcrumbs.php'; ?>
         <h1 class="text-center mb-2">Our Beauty Specialists</h1>
         <p class="lead text-center mb-5">Meet the team who will care for you during your visit.</p>
 

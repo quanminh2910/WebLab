@@ -82,7 +82,7 @@ require __DIR__ . '/../components/management_header.php';
     <?php if ($errorMessage !== null): ?><div class="alert alert-danger" role="alert"><?= escapeHtml($errorMessage) ?></div><?php endif; ?>
     <?php if ($errors !== []): ?><div class="alert alert-danger" role="alert">Please correct the highlighted fields.</div><?php endif; ?>
     <?php if ($token !== null): ?>
-        <form method="post" action="login.php<?= escapeHtml($serviceQuery) ?>" class="auth-form">
+        <form method="post" action="login.php<?= escapeHtml($serviceQuery) ?>" class="auth-form" data-validate>
             <input type="hidden" name="csrf_token" value="<?= escapeHtml($token) ?>">
             <div class="mb-3">
                 <label for="login-email" class="form-label">Email address</label>

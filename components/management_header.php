@@ -16,3 +16,4 @@
 <body>
     <?php require __DIR__ . '/header.php'; ?>
     <main id="main-content" class="container py-5 management-page" tabindex="-1">
+        <?php require __DIR__ . '/breadcrumbs.php'; ?>

@@ -221,3 +221,109 @@ document.addEventListener("click", function (event) {
         event.preventDefault();
     }
 });
+
+// ---------------------------------------------------------------------------
+// Client-side form validation for forms marked with data-validate.
+// It gives instant feedback in the browser; PHP still validates every request
+// on the server, because JavaScript can be switched off or bypassed.
+// ---------------------------------------------------------------------------
+
+// Returns an error message for one field, or "" when the value is acceptable.
+function validationMessage(field, form) {
+    const value = field.type === "password" ? field.value : field.value.trim();
+
+    if (field.required && value === "") {
+        return "This field is required.";
+    }
+    if (value === "") {
+        return "";
+    }
+    if (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        return "Enter a valid email address, for example name@example.com.";
+    }
+    if (field.minLength > 0 && value.length < field.minLength) {
+        return `Use at least ${field.minLength} characters.`;
+    }
+    if (field.type === "number") {
+        const number = Number(value);
+        if (!Number.isInteger(number)) {
+            return "Enter a whole number.";
+        }
+        if (field.min !== "" && number < Number(field.min)) {
+            return `Enter a number of at least ${field.min}.`;
+        }
+        if (field.max !== "" && number > Number(field.max)) {
+            return `Enter a number no greater than ${field.max}.`;
+        }
+    }
+    if (field.pattern && !new RegExp(`^(?:${field.pattern})$`).test(value)) {
+        return "Use lowercase letters, numbers, and single hyphens only.";
+    }
+    // data-match="#other": both fields must be identical (password confirmation).
+    if (field.dataset.match) {
+        const other = form.querySelector(field.dataset.match);
+        if (other && field.value !== other.value) {
+            return "The passwords must match exactly.";
+        }
+    }
+    // data-not-less-than="#other": this number must be >= the other one (max vs. min duration).
+    if (field.dataset.notLessThan) {
+        const other = form.querySelector(field.dataset.notLessThan);
+        if (other && other.value !== "" && Number(value) < Number(other.value)) {
+            return "The maximum duration cannot be less than the minimum duration.";
+        }
+    }
+    return "";
+}
+
+// Shows or clears the error message under a field, using Bootstrap's invalid styling.
+function showFieldError(field, message) {
+    field.classList.toggle("is-invalid", message !== "");
+    field.setAttribute("aria-invalid", message !== "" ? "true" : "false");
+
+    let box = field.parentElement.querySelector(".js-error");
+    if (!box) {
+        box = document.createElement("div");
+        box.className = "invalid-feedback js-error";
+        box.id = `${field.id}-js-error`;
+        field.insertAdjacentElement("afterend", box);
+        field.setAttribute("aria-describedby",
+            `${field.getAttribute("aria-describedby") || ""} ${box.id}`.trim());
+    }
+    box.textContent = message;
+
+    // Hide any older message printed by the server for this field.
+    field.parentElement.querySelectorAll(".invalid-feedback:not(.js-error)").forEach(function (old) {
+        old.hidden = true;
+    });
+}
+
+document.querySelectorAll("form[data-validate]").forEach(function (form) {
+    form.noValidate = true; // Use these messages instead of the browser's pop-up bubbles.
+    const fields = Array.from(form.querySelectorAll("input, textarea, select"))
+        .filter((field) => field.id && !["hidden", "checkbox", "submit", "button"].includes(field.type));
+
+    form.addEventListener("submit", function (event) {
+        let firstInvalid = null;
+        fields.forEach(function (field) {
+            const message = validationMessage(field, form);
+            showFieldError(field, message);
+            if (message !== "" && firstInvalid === null) {
+                firstInvalid = field;
+            }
+        });
+        if (firstInvalid !== null) {
+            event.preventDefault(); // Do not send the form until it is fixed.
+            firstInvalid.focus();
+        }
+    });
+
+    // After a field has been marked wrong, re-check it while the user types.
+    fields.forEach(function (field) {
+        field.addEventListener("input", function () {
+            if (field.classList.contains("is-invalid")) {
+                showFieldError(field, validationMessage(field, form));
+            }
+        });
+    });
+});

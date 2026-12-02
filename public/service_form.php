@@ -93,6 +93,7 @@ if ($pageError === null) {
     }
 }
 
+$breadcrumbs = ['My Account' => '../public/dashboard.php', 'Manage Services' => '../public/manage_services.php', $pageTitle => null];
 require __DIR__ . '/../components/management_header.php';
 ?>
 <div class="management-heading d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">

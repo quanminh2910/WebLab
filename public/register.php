@@ -74,7 +74,7 @@ require __DIR__ . '/../components/management_header.php';
         <div class="alert alert-danger" role="alert">Please correct the highlighted fields.</div>
     <?php endif; ?>
     <?php if ($token !== null): ?>
-        <form method="post" action="register.php<?= escapeHtml($serviceQuery) ?>" class="auth-form">
+        <form method="post" action="register.php<?= escapeHtml($serviceQuery) ?>" class="auth-form" data-validate>
             <input type="hidden" name="csrf_token" value="<?= escapeHtml($token) ?>">
             <div class="mb-3">
                 <label for="full-name" class="form-label">Full name</label>
@@ -94,7 +94,7 @@ require __DIR__ . '/../components/management_header.php';
             </div>
             <div class="mb-4">
                 <label for="password-confirmation" class="form-label">Confirm password</label>
-                <input type="password" class="form-control<?= isset($errors['password_confirmation']) ? ' is-invalid' : '' ?>" id="password-confirmation" name="password_confirmation" maxlength="72" autocomplete="new-password" required<?= isset($errors['password_confirmation']) ? ' aria-invalid="true" aria-describedby="password-confirmation-error"' : '' ?>>
+                <input type="password" class="form-control<?= isset($errors['password_confirmation']) ? ' is-invalid' : '' ?>" id="password-confirmation" name="password_confirmation" data-match="#register-password" maxlength="72" autocomplete="new-password" required<?= isset($errors['password_confirmation']) ? ' aria-invalid="true" aria-describedby="password-confirmation-error"' : '' ?>>
                 <?php if (isset($errors['password_confirmation'])): ?><div class="invalid-feedback" id="password-confirmation-error"><?= escapeHtml($errors['password_confirmation']) ?></div><?php endif; ?>
             </div>
             <button type="submit" class="btn btn-primary w-100">Create Account</button>

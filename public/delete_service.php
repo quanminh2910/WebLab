@@ -58,6 +58,7 @@ if (!in_array($method, ['GET', 'HEAD', 'POST'], true)) {
 }
 
 $pageTitle = $errorTitle ?? 'Delete Service';
+$breadcrumbs = ['My Account' => '../public/dashboard.php', 'Manage Services' => '../public/manage_services.php', $pageTitle => null];
 require __DIR__ . '/../components/management_header.php';
 ?>
 <?php if ($errorTitle !== null): ?>

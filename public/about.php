@@ -22,6 +22,9 @@ try {
     <?php require_once __DIR__ . '/../components/header.php'; ?>
 
     <main id="main-content" tabindex="-1">
+        <div class="container pt-3">
+            <?php $breadcrumbs = ['About' => null]; require __DIR__ . '/../components/breadcrumbs.php'; ?>
+        </div>
         <section class="hero-section py-5">
             <div class="container text-center">
                 <h1>About Mây Spa</h1>

@@ -92,6 +92,14 @@ if ($service !== null) {
     }
 }
 $pageTitle = $service !== null ? $service['name'] . ' – ' . formatServiceDuration($service) : $errorTitle;
+// Home → Services → Category → Service. The category link opens the catalog already filtered.
+$breadcrumbs = $service !== null
+    ? [
+        'Services' => '../public/index.php#items',
+        $service['category_name'] => '../public/index.php?category=' . rawurlencode($service['category_slug']) . '#items',
+        $service['name'] => null,
+    ]
+    : ['Services' => '../public/index.php#items', $errorTitle => null];
 ?>
 <!DOCTYPE html>
 <html lang="en"<?= themeAttribute() ?>>
@@ -115,6 +123,7 @@ $pageTitle = $service !== null ? $service['name'] . ' – ' . formatServiceDurat
     <?php require_once __DIR__ . '/../components/header.php'; ?>
 
     <main id="main-content" class="container py-5" tabindex="-1">
+        <?php require __DIR__ . '/../components/breadcrumbs.php'; ?>
         <?php if ($service !== null): ?>
             <h1 class="mb-4"><?= escapeHtml($service['name']) ?></h1>
             <div class="row align-items-center gy-4 gx-md-5">

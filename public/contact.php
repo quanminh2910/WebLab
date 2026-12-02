@@ -66,6 +66,7 @@ function fieldError(array $errors, string $field): string
     <?php require_once __DIR__ . '/../components/header.php'; ?>
 
     <main id="main-content" class="container py-5" tabindex="-1">
+        <?php $breadcrumbs = ['Contact' => null]; require __DIR__ . '/../components/breadcrumbs.php'; ?>
         <h1 class="text-center mb-2">Contact Us</h1>
         <p class="lead text-center mb-5">Questions about a treatment or your booking? We are happy to help.</p>
 
@@ -102,7 +103,7 @@ function fieldError(array $errors, string $field): string
                     <?php endif; ?>
 
                     <?php if ($token !== null): ?>
-                        <form id="contact-form" method="post" action="contact.php">
+                        <form id="contact-form" method="post" action="contact.php" data-validate>
                             <input type="hidden" name="csrf_token" value="<?= escapeHtml($token) ?>">
                             <div class="mb-3">
                                 <label for="contact-name" class="form-label">Name</label>

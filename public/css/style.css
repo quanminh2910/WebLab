@@ -585,3 +585,25 @@ h5,
     background-color: #292126;
     border-color: #3a2e34;
 }
+
+/* Breadcrumbs (components/breadcrumbs.php) */
+.breadcrumb-nav {
+    margin-bottom: 1.5rem;
+    font-size: 0.925rem;
+}
+
+.breadcrumb-nav a {
+    color: var(--spa-primary);
+}
+
+.breadcrumb-nav .breadcrumb-item.active {
+    color: var(--spa-text);
+}
+
+[data-theme="dark"] .breadcrumb-nav a {
+    color: #f0b4cf;
+}
+
+[data-theme="dark"] .breadcrumb-item + .breadcrumb-item::before {
+    color: #cbbdc4;
+}

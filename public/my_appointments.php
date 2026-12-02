@@ -41,6 +41,7 @@ try {
     $errorMessage = 'Your appointments are temporarily unavailable. Please try again shortly.';
 }
 
+$breadcrumbs = ['My Account' => '../public/dashboard.php', 'My Appointments' => null];
 require __DIR__ . '/../components/management_header.php';
 ?>
 <div class="management-heading">

@@ -21,6 +21,7 @@ if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
     }
 }
 
+$breadcrumbs = ['My Account' => '../public/dashboard.php', 'Manage Services' => null];
 require __DIR__ . '/../components/management_header.php';
 ?>
 <div class="management-heading">

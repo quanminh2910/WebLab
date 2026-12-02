@@ -14,6 +14,7 @@ try {
     $errorMessage = 'Messages are temporarily unavailable. Please try again shortly.';
 }
 
+$breadcrumbs = ['My Account' => '../public/dashboard.php', 'Contact Messages' => null];
 require __DIR__ . '/../components/management_header.php';
 ?>
 <div class="management-heading">
