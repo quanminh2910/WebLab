@@ -88,7 +88,6 @@ $isManagementPage = in_array($currentPage, ['manage_services.php', 'service_form
                         $adminLinks = [
                             'manage_services.php' => 'Manage Services',
                             'manage_appointments.php' => 'Manage Appointments',
-                            'manage_messages.php' => 'Contact Messages',
                         ];
                         $isAdminPage = $isManagementPage || isset($adminLinks[$currentPage]);
                         ?>

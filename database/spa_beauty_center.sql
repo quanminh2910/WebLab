@@ -181,16 +181,16 @@ SET @seed_staff_nails = NOT EXISTS (SELECT 1 FROM staff WHERE id = 4);
 INSERT INTO staff (id, name, specialization, biography, photo) VALUES
     (1, 'Mai Nguyen', 'Massage Specialist',
      'Mai focuses on relaxing full-body massage and targeted work for tired muscles. She adjusts the pressure to help each guest feel comfortable throughout the treatment.',
-     'default-portrait.svg'),
+     'mai-nguyen.jpg'),
     (2, 'Linh Tran', 'Facial Treatment Specialist',
      'Linh enjoys helping guests build simple skincare habits. Her facial treatments focus on gentle cleansing, hydration, and a refreshed complexion.',
-     'default-portrait.svg'),
+     'linh-tran.jpg'),
     (3, 'An Pham', 'Wellness Therapist',
      'An offers calming treatments with heated stones and aromatic oils. She creates a quiet, welcoming space for guests to unwind.',
-     'default-portrait.svg'),
+     'an-pham.jpg'),
     (4, 'Vy Le', 'Nail Care Specialist',
      'Vy provides careful nail shaping, cuticle care, and regular polish finishes. She helps guests choose colors that suit their everyday style.',
-     'default-portrait.svg')
+     'vy-le.jpg')
 ON DUPLICATE KEY UPDATE id = VALUES(id);
 
 INSERT INTO staff_services (staff_id, service_id)
@@ -221,12 +221,3 @@ COMMIT;
 -- MODIFY is safe to re-run and keeps existing 'booked' and 'cancelled' rows.
 ALTER TABLE appointments
     MODIFY status ENUM('booked', 'completed', 'cancelled') NOT NULL DEFAULT 'booked';
-
--- Personal Assignment: messages sent from the public Contact page.
-CREATE TABLE IF NOT EXISTS contact_messages (
-    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    email VARCHAR(254) NOT NULL,
-    message TEXT NOT NULL,
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

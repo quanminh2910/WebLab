@@ -63,8 +63,7 @@ require __DIR__ . '/../components/management_header.php';
             <a href="index.php#items" class="btn btn-primary">Explore Services</a>
             <a href="my_appointments.php" class="btn btn-outline-primary">My Appointments</a>
             <?php if ($authenticatedUser['role'] === 'admin'): ?><a href="manage_services.php" class="btn btn-outline-primary">Manage Services</a>
-                <a href="manage_appointments.php" class="btn btn-outline-primary">Manage Appointments</a>
-                <a href="manage_messages.php" class="btn btn-outline-primary">Contact Messages</a><?php endif; ?>
+                <a href="manage_appointments.php" class="btn btn-outline-primary">Manage Appointments</a><?php endif; ?>
             <form method="post" action="logout.php" class="m-0">
                 <input type="hidden" name="csrf_token" value="<?= escapeHtml($token) ?>">
                 <button type="submit" class="btn btn-outline-secondary">Log Out</button>

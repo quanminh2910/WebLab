@@ -91,6 +91,20 @@ h5,
     background-color: rgb(255 255 255 / 10%);
 }
 
+/* Current page in the menu: a light pill, bold text, and a pink underline. */
+.navbar .nav-link.active {
+    color: #fff;
+    font-weight: 600;
+    background-color: rgb(255 255 255 / 16%);
+    box-shadow: inset 0 -3px 0 #f0b4cf;
+}
+
+.navbar .dropdown-item.active,
+.navbar .dropdown-item:active {
+    background-color: var(--spa-primary);
+    color: #fff;
+}
+
 .theme-toggle {
     display: inline-flex;
     align-items: center;
@@ -605,5 +619,9 @@ h5,
 }
 
 [data-theme="dark"] .breadcrumb-item + .breadcrumb-item::before {
+    color: #cbbdc4;
+}
+
+[data-theme="dark"] .form-text {
     color: #cbbdc4;
 }

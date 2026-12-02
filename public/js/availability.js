@@ -68,6 +68,40 @@ if (availabilityForm) {
         }
     }
 
+    // Contact page only: the service is a dropdown. When it changes, ask the server
+    // (AJAX) which specialists offer the new service, rebuild the list, then reload times.
+    const service = availabilityForm.elements.service_id;
+    if (service.tagName === "SELECT") {
+        service.addEventListener("change", async function () {
+            activeRequest?.abort();
+            times.replaceChildren();
+            if (confirmBooking) confirmBooking.disabled = true;
+            staff.replaceChildren();
+            status.textContent = "Loading specialists…";
+            try {
+                const url = new URL(availabilityForm.dataset.specialistsUrl, document.baseURI);
+                url.search = new URLSearchParams({ service_id: service.value });
+                const response = await fetch(url);
+                const data = await response.json();
+                if (!response.ok) {
+                    status.textContent = data.error || "Could not load specialists. Please try again.";
+                    return;
+                }
+                for (const specialist of data.specialists) {
+                    // new Option() sets text safely, so names are never treated as HTML.
+                    staff.append(new Option(specialist.name, specialist.id));
+                }
+                if (data.specialists.length === 0) {
+                    status.textContent = "No specialist currently offers this service.";
+                    return;
+                }
+                loadAvailability();
+            } catch (error) {
+                status.textContent = "Could not load specialists. Please try again.";
+            }
+        });
+    }
+
     staff.addEventListener("change", loadAvailability);
     date.addEventListener("change", loadAvailability);
     document.querySelector("#check-times").addEventListener("click", loadAvailability);

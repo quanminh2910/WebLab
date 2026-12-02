@@ -1,55 +1,63 @@
 <?php
 require_once __DIR__ . '/../auth/auth.php';
 require_once __DIR__ . '/../includes/preferences.php';
-require_once __DIR__ . '/../includes/contact.php';
+require_once __DIR__ . '/../includes/appointments.php';
 
-$values = ['name' => '', 'email' => '', 'message' => ''];
-$errors = [];
-$formError = null;
-$flashMessage = null;
+$services = [];
+$specialists = [];
+$user = null;
 $token = null;
+$bookingError = null;
+$selectedService = null;
+$selectedStaff = null;
+$today = spaLocalNow()->format('Y-m-d');
+$selectedDate = $today;
 
 try {
     startSpaSession();
-    // Logged-in visitors get their name and email filled in for them.
     $user = currentUser();
-    if ($user !== null) {
-        $values['name'] = $user['full_name'];
-        $values['email'] = $user['email'];
-    }
+    $services = fetchServices();
 
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-        $result = validateContactInput($_POST);
-        $values = $result['values'];
-        $errors = $result['errors'];
-        if (!validCsrfToken($_POST['csrf_token'] ?? null)) {
-            http_response_code(403);
-            $formError = 'Your form expired. Please send your message again.';
-        } elseif ($errors !== []) {
-            http_response_code(400);
-            $formError = 'Please correct the highlighted fields.';
-        } else {
-            saveContactMessage($values);
-            // Post/Redirect/Get: refreshing the page will not send the message twice.
-            setAuthFlash('Thank you, ' . $values['name'] . '. Your message has been sent. We will reply by email.');
-            header('Location: contact.php', true, 303);
+        // Same booking rules as the service page: login, CSRF token, valid selection,
+        // and bookAppointment() re-checks the time inside a transaction (no double booking).
+        if ($user === null) {
+            header('Location: login.php', true, 303);
             exit;
         }
+        $selectedService = (int) ($_POST['service_id'] ?? 0);
+        $selectedStaff = (int) ($_POST['staff_id'] ?? 0);
+        if (!validCsrfToken($_POST['csrf_token'] ?? null)) {
+            http_response_code(403);
+            $bookingError = 'Your booking form expired. Please choose a time again.';
+        } else {
+            try {
+                [$serviceId, $staffId, $day] = availabilitySelection($_POST, spaLocalNow());
+                $selectedDate = $day->format('Y-m-d');
+                $startTime = $_POST['start_time'] ?? '';
+                bookAppointment((int) $user['id'], $serviceId, $staffId, $day, is_string($startTime) ? $startTime : '');
+                setAuthFlash('Your appointment is confirmed.');
+                header('Location: my_appointments.php', true, 303);
+                exit;
+            } catch (InvalidArgumentException $error) {
+                http_response_code(400);
+                $bookingError = $error->getMessage();
+            } catch (DomainException $error) { // The time was taken by someone else.
+                http_response_code(409);
+                $bookingError = $error->getMessage();
+            }
+        }
     }
-    $token = csrfToken();
-    $flashMessage = pullAuthFlash();
+
+    // The first service is selected by default; its specialists fill the second list.
+    $selectedService = $selectedService ?: (int) ($services[0]['id'] ?? 0);
+    $specialists = $selectedService ? specialistsForService($selectedService) : [];
+    $token = $user !== null ? csrfToken() : null;
 } catch (RuntimeException $error) { // Includes PDOException
     error_log('Contact page error: ' . $error->getMessage());
     http_response_code(503);
-    $formError = 'Your message could not be sent right now. Please email or call us instead.';
-}
-
-// Prints Bootstrap's invalid styling and the error message for one field.
-function fieldError(array $errors, string $field): string
-{
-    return isset($errors[$field])
-        ? '<div id="' . $field . '-error" class="invalid-feedback d-block">' . escapeHtml($errors[$field]) . '</div>'
-        : '';
+    $bookingError = 'Online booking is temporarily unavailable. Please call or email us instead.';
+    $services = [];
 }
 ?>
 <!DOCTYPE html>
@@ -57,8 +65,8 @@ function fieldError(array $errors, string $field): string
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us | Mây Spa</title>
-    <meta name="description" content="Contact Mây Spa in Ho Chi Minh City. Find our address, phone, email, and opening hours, or send us a message.">
+    <title>Contact &amp; Booking | Mây Spa</title>
+    <meta name="description" content="Contact Mây Spa in Ho Chi Minh City. Find our address, phone, email, and opening hours, or book a treatment with your preferred specialist.">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -68,7 +76,7 @@ function fieldError(array $errors, string $field): string
     <main id="main-content" class="container py-5" tabindex="-1">
         <?php $breadcrumbs = ['Contact' => null]; require __DIR__ . '/../components/breadcrumbs.php'; ?>
         <h1 class="text-center mb-2">Contact Us</h1>
-        <p class="lead text-center mb-5">Questions about a treatment or your booking? We are happy to help.</p>
+        <p class="lead text-center mb-5">Visit us, call us, or book your next treatment right here.</p>
 
         <div class="row g-4">
             <section class="col-lg-5" aria-labelledby="visit-heading">
@@ -91,44 +99,58 @@ function fieldError(array $errors, string $field): string
                 </div>
             </section>
 
-            <section class="col-lg-7" aria-labelledby="message-heading">
+            <section id="booking" class="col-lg-7" aria-labelledby="booking-heading">
                 <div class="info-panel h-100">
-                    <h2 id="message-heading" class="h4">Send us a message</h2>
+                    <h2 id="booking-heading" class="h4">Book an appointment</h2>
 
-                    <?php if ($flashMessage !== null): ?>
-                        <div class="alert alert-success" role="status"><?= escapeHtml($flashMessage) ?></div>
-                    <?php endif; ?>
-                    <?php if ($formError !== null): ?>
-                        <div class="alert alert-danger" role="alert"><?= escapeHtml($formError) ?></div>
+                    <?php if ($bookingError !== null): ?>
+                        <div class="alert alert-danger" role="alert"><?= escapeHtml($bookingError) ?></div>
                     <?php endif; ?>
 
-                    <?php if ($token !== null): ?>
-                        <form id="contact-form" method="post" action="contact.php" data-validate>
-                            <input type="hidden" name="csrf_token" value="<?= escapeHtml($token) ?>">
+                    <?php if ($services !== []): ?>
+                        <?php // availability.js loads the times; it shows this form once JavaScript is running. ?>
+                        <form id="availability-form" method="post" action="contact.php#booking"
+                              data-times-url="available_times.php" data-specialists-url="specialists_for_service.php" hidden>
+                            <?php if ($token !== null): ?>
+                                <input type="hidden" name="csrf_token" value="<?= escapeHtml($token) ?>">
+                            <?php endif; ?>
                             <div class="mb-3">
-                                <label for="contact-name" class="form-label">Name</label>
-                                <input id="contact-name" name="name" type="text" maxlength="100" required autocomplete="name"
-                                       class="form-control<?= isset($errors['name']) ? ' is-invalid' : '' ?>"
-                                       value="<?= escapeHtml($values['name']) ?>">
-                                <?= fieldError($errors, 'name') ?>
+                                <label for="booking-service" class="form-label">Service</label>
+                                <select id="booking-service" name="service_id" class="form-select" required>
+                                    <?php foreach ($services as $service): ?>
+                                        <option value="<?= (int) $service['id'] ?>"<?= (int) $service['id'] === $selectedService ? ' selected' : '' ?>>
+                                            <?= escapeHtml($service['name'] . ' (' . formatServiceDuration($service) . ', ' . formatServicePrice($service) . ')') ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                </select>
                             </div>
-                            <div class="mb-3">
-                                <label for="contact-email" class="form-label">Email</label>
-                                <input id="contact-email" name="email" type="email" maxlength="254" required autocomplete="email"
-                                       class="form-control<?= isset($errors['email']) ? ' is-invalid' : '' ?>"
-                                       value="<?= escapeHtml($values['email']) ?>">
-                                <?= fieldError($errors, 'email') ?>
+                            <div class="row g-2">
+                                <div class="col-sm-6">
+                                    <label for="staff-choice" class="form-label">Specialist</label>
+                                    <select id="staff-choice" name="staff_id" class="form-select" required>
+                                        <?php foreach ($specialists as $specialist): ?>
+                                            <option value="<?= (int) $specialist['id'] ?>"<?= (int) $specialist['id'] === $selectedStaff ? ' selected' : '' ?>><?= escapeHtml($specialist['name']) ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="visit-date" class="form-label">Date</label>
+                                    <input id="visit-date" class="form-control" type="date" name="date" aria-describedby="availability-status"
+                                           min="<?= $today ?>" value="<?= escapeHtml($selectedDate) ?>" required>
+                                </div>
                             </div>
-                            <div class="mb-3">
-                                <label for="contact-message" class="form-label">Message</label>
-                                <textarea id="contact-message" name="message" rows="5" minlength="10" maxlength="2000" required
-                                          class="form-control<?= isset($errors['message']) ? ' is-invalid' : '' ?>"
-                                          aria-describedby="message-help"><?= escapeHtml($values['message']) ?></textarea>
-                                <div id="message-help" class="form-text">10 to 2000 characters.</div>
-                                <?= fieldError($errors, 'message') ?>
-                            </div>
-                            <button type="submit" class="btn btn-primary">Send message</button>
+                            <button id="check-times" class="btn btn-outline-secondary mt-3" type="button">Check times</button>
+                            <p id="availability-status" class="mt-3 mb-2" role="status"></p>
+                            <ul id="available-times" class="availability-times" aria-label="Available start times in Ho Chi Minh City"></ul>
+                            <?php if ($user !== null): ?>
+                                <button id="confirm-booking" class="btn btn-primary" type="submit" disabled>Confirm appointment</button>
+                            <?php else: ?>
+                                <a class="btn btn-primary" href="login.php">Log in to book</a>
+                            <?php endif; ?>
                         </form>
+                        <noscript><p>Enable JavaScript to check available times, or call us to book.</p></noscript>
+                    <?php elseif ($bookingError === null): ?>
+                        <p class="mb-0">No services are available to book yet. Please call us.</p>
                     <?php endif; ?>
                 </div>
             </section>
@@ -139,5 +161,6 @@ function fieldError(array $errors, string $field): string
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/availability.js"></script>
 </body>
 </html>
