@@ -4,8 +4,8 @@ if (PHP_SAPI !== 'cli') {
     http_response_code(403);
     exit;
 }
-require_once __DIR__ . '/../includes/appointments.php';
-require_once __DIR__ . '/../includes/services.php';
+require_once __DIR__ . '/../models/appointments.php';
+require_once __DIR__ . '/../models/services.php';
 
 if (($argv[1] ?? '') === 'worker') {
     [, , $user, $service, $staff, $date, $time] = $argv;

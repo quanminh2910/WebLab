@@ -1,6 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/service-management.php';
-requireManagementAccess();
+require_once __DIR__ . '/../models/service-management.php';
+require_once __DIR__ . '/../includes/view.php';
+$authenticatedUser = requireManagementAccess();
+$token = csrfToken();
 
 $isEdit = array_key_exists('id', $_GET);
 $id = null;
@@ -94,15 +96,17 @@ if ($pageError === null) {
 }
 
 $breadcrumbs = ['My Account' => '../public/dashboard.php', 'Manage Services' => '../public/manage_services.php', $pageTitle => null];
-require __DIR__ . '/../components/management_header.php';
-?>
-<div class="management-heading d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-    <h1><?= escapeHtml($pageTitle) ?></h1>
-    <a href="manage_services.php" class="btn btn-outline-secondary">Back to Service Management</a>
-</div>
-<?php if ($pageError !== null): ?>
-    <div class="alert alert-danger" role="alert"><?= escapeHtml($pageError) ?></div>
-<?php else: ?>
-    <?php require __DIR__ . '/../components/service_form_fields.php'; ?>
-<?php endif; ?>
-<?php require __DIR__ . '/../components/management_footer.php'; ?>
+
+// View: hand the data to views/service_form.php
+render('service_form', [
+    'authenticatedUser' => $authenticatedUser,
+    'breadcrumbs'       => $breadcrumbs,
+    'categories'        => $categories,
+    'errors'            => $errors,
+    'images'            => $images,
+    'isEdit'            => $isEdit,
+    'pageError'         => $pageError,
+    'pageTitle'         => $pageTitle,
+    'token'             => $token,
+    'values'            => $values,
+]);

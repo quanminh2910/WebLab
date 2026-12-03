@@ -3,10 +3,11 @@
 require_once __DIR__ . '/services.php';
 require_once __DIR__ . '/../auth/auth.php';
 
-function requireManagementAccess(): void
+// Returns the logged-in administrator. Everyone else is stopped here (login page or 403).
+function requireManagementAccess(): array
 {
     try {
-        requireAdministrator();
+        return requireAdministrator();
     } catch (PDOException | RuntimeException $error) {
         error_log('Service management access error: ' . $error->getMessage());
         http_response_code(503);

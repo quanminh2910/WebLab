@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../auth/session.php';
-require_once __DIR__ . '/../includes/availability.php';
+require_once __DIR__ . '/../models/availability.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');

@@ -88,8 +88,3 @@ function formatServiceDuration(array $service): string
 
     return ($minimum === $maximum ? (string) $minimum : $minimum . '–' . $maximum) . ' min';
 }
-
-function escapeHtml($value): string
-{
-    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-}

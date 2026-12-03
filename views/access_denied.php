@@ -1,14 +1,8 @@
 <?php
-// This template is included by the role guard, not opened as a standalone page.
-if (!isset($authenticatedUser) || !is_array($authenticatedUser)) {
-    http_response_code(403);
-    header('Cache-Control: no-store');
-    exit('Access denied.');
-}
-
+// Shown by requireAdministrator() (auth/auth.php) when a customer opens an admin page.
 $pageTitle = 'Access Denied';
 $isAuthPage = true;
-require __DIR__ . '/management_header.php';
+require __DIR__ . '/partials/management_header.php';
 ?>
 <section class="auth-panel management-panel mx-auto" aria-labelledby="access-denied-heading">
     <h1 id="access-denied-heading">Access Denied</h1>
@@ -19,4 +13,4 @@ require __DIR__ . '/management_header.php';
         <a href="index.php#items" class="btn btn-outline-secondary">Explore Services</a>
     </div>
 </section>
-<?php require __DIR__ . '/management_footer.php'; ?>
+<?php require __DIR__ . '/partials/management_footer.php'; ?>

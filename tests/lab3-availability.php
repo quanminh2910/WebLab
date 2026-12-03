@@ -4,8 +4,8 @@ if (PHP_SAPI !== 'cli') {
     http_response_code(403);
     exit;
 }
-require_once __DIR__ . '/../includes/services.php';
-require_once __DIR__ . '/../includes/availability.php';
+require_once __DIR__ . '/../models/services.php';
+require_once __DIR__ . '/../models/availability.php';
 
 function expectTimes(array $actual, array $expected, string $case): void
 {

@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../auth/session.php';
-require_once __DIR__ . '/../includes/services.php';
+require_once __DIR__ . '/../models/services.php';
+require_once __DIR__ . '/../includes/view.php';
 
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store');
@@ -23,4 +24,4 @@ try {
     exit('Service search is temporarily unavailable.');
 }
 
-require __DIR__ . '/../components/service_cards.php';
+render('partials/service_cards', ['services' => $services]);

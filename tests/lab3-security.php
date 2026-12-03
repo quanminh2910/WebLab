@@ -5,6 +5,7 @@ if (PHP_SAPI !== 'cli') {
     exit;
 }
 require_once __DIR__ . '/../auth/auth.php';
+require_once __DIR__ . '/../includes/view.php';
 
 function checkSecurity(bool $passed, string $message): void
 {

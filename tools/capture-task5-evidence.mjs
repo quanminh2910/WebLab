@@ -22,7 +22,7 @@ hiddenSecrets.add(password);
 // This inspection/cleanup bridge receives only the exact random email and observed id.
 const fixtureCode = String.raw`
 try {
-    require getcwd() . '/includes/database.php';
+    require getcwd() . '/models/database.php';
     $input = json_decode(stream_get_contents(STDIN), true, 16, JSON_THROW_ON_ERROR);
     $email = $input['email'] ?? '';
     if (!is_string($email) || !preg_match('/\Atask5-evidence-[a-f0-9]{32}@example\.test\z/', $email)) throw new RuntimeException();

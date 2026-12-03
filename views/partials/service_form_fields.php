@@ -26,7 +26,7 @@ $fields = [
     <div class="alert alert-warning" role="status">A category and a service photograph must be available before you can save a service.</div>
 <?php endif; ?>
 <form class="management-panel management-form p-4" method="post" data-validate>
-    <input type="hidden" name="csrf_token" value="<?= escapeHtml(csrfToken()) ?>">
+    <input type="hidden" name="csrf_token" value="<?= escapeHtml($token) ?>">
     <div class="row g-3">
         <?php foreach ($fields as $field => [$label, $type, $limit, $help]): ?>
             <?php $invalid = isset($errors[$field]); ?>

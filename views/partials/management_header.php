@@ -1,4 +1,3 @@
-<?php require_once __DIR__ . '/../includes/preferences.php'; ?>
 <!DOCTYPE html>
 <html lang="en"<?= themeAttribute() ?>>
 <head>

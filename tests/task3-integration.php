@@ -5,7 +5,8 @@ if (PHP_SAPI !== 'cli') {
     http_response_code(403);
     exit('This verification script is available from the command line only.');
 }
-require_once __DIR__ . '/../includes/services.php';
+require_once __DIR__ . '/../models/services.php';
+require_once __DIR__ . '/../includes/view.php';
 $baseUrl = rtrim(getenv('SPA_TEST_BASE_URL') ?: 'http://localhost/Spa%20%26%20Beauty%20Center%20Website/', '/') . '/';
 $checks = 0;
 $curl = curl_init();

@@ -1,15 +1,6 @@
 <?php
-require_once __DIR__ . '/../auth/auth.php';
-$navigationUser = null;
-if (array_key_exists('authenticatedUser', get_defined_vars())) {
-    $navigationUser = $authenticatedUser;
-} else {
-    try {
-        $navigationUser = currentUser();
-    } catch (PDOException | RuntimeException $error) {
-        error_log('Account navigation error: ' . $error->getMessage());
-    }
-}
+// The controller passes $authenticatedUser (null when logged out); the menu changes with it.
+$navigationUser = $authenticatedUser ?? null;
 $currentPage = basename($_SERVER['SCRIPT_NAME']);
 $isHomePage = $currentPage === 'index.php';
 $catalogHref = $isHomePage ? '' : '../public/index.php';

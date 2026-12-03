@@ -1,7 +1,8 @@
 <?php
 
 require_once __DIR__ . '/session.php';
-require_once __DIR__ . '/../includes/services.php';
+require_once __DIR__ . '/../models/services.php';
+require_once __DIR__ . '/../includes/view.php';
 
 function currentUser(): ?array
 {
@@ -50,8 +51,7 @@ function requireAdministrator(): array
     $user = requireAuthenticatedUser();
     if ($user['role'] !== 'admin') {
         http_response_code(403);
-        $authenticatedUser = $user;
-        require __DIR__ . '/../components/access_denied.php';
+        render('access_denied', ['authenticatedUser' => $user]);
         exit;
     }
 

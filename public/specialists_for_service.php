@@ -2,7 +2,7 @@
 // AJAX endpoint: returns the specialists who offer one service, as JSON.
 // Used by the booking form on the Contact page when the customer changes the service.
 require_once __DIR__ . '/../auth/session.php';
-require_once __DIR__ . '/../includes/availability.php';
+require_once __DIR__ . '/../models/availability.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');

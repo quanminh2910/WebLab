@@ -28,7 +28,7 @@ const ensure = (condition, message) => { if (!condition) throw new Error(message
 // The inspection/cleanup helper never receives a password.
 const databaseCode = String.raw`
 try {
-    require getcwd() . '/includes/database.php';
+    require getcwd() . '/models/database.php';
     $input = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
     $email = $input['email'] ?? '';
     if (!is_string($email) || !preg_match('/\Atask[46]-evidence-[a-f0-9]{32}(?:-admin)?@example\.test\z/', $email)) {
