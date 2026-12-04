@@ -13,7 +13,7 @@
     <div class="alert alert-danger" role="alert"><?= escapeHtml($errorMessage) ?></div>
 <?php endif; ?>
 
-<form method="get" action="index.php" class="management-panel row g-3 align-items-end mb-4">
+<form method="get" action="index.php?page=manage_appointments" class="management-panel row g-3 align-items-end mb-4">
     <input type="hidden" name="page" value="manage_appointments">
     <div class="col-sm-4">
         <label for="status-filter" class="form-label">Status</label>

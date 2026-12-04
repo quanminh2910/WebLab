@@ -1,6 +1,6 @@
 <?php
 
-// This preference is cosmetic only. It must never be used to authorize a user.
+// This preference is cosmetic only
 function themeAttribute(): string
 {
     $theme = $_COOKIE['spa_theme'] ?? null;

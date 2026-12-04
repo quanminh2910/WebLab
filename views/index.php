@@ -71,7 +71,7 @@
                     <p class="text-center py-4">No services are available yet. Please check back soon.</p>
                 <?php else: ?>
                     <div class="catalog-controls mx-auto mb-4">
-                        <form id="service-search" role="search" method="get" action="index.php#items">
+                        <form id="service-search" role="search" method="get" action="index.php?page=home#items">
                             <input type="hidden" name="page" value="home">
                             <label class="form-label fw-semibold" for="service-search-input">Search services</label>
                             <div class="d-flex gap-2">
@@ -123,7 +123,7 @@
                                 default => 'Showing ' . count($services) . ' services.',
                             } ?>
                         </p>
-                        <form id="search-recovery" method="get" action="index.php#items" class="text-center"<?= $services ? ' hidden' : '' ?>>
+                        <form id="search-recovery" method="get" action="index.php?page=home#items" class="text-center"<?= $services ? ' hidden' : '' ?>>
                             <input type="hidden" name="page" value="home">
                             <button class="btn btn-outline-secondary mt-2" type="submit">Clear search and filters</button>
                         </form>
