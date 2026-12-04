@@ -23,7 +23,7 @@ try {
                 $errorMessage = 'Your form expired. Please confirm logout again.';
             } else {
                 endAuthenticatedSession();
-                header('Location: login.php?logged_out=1', true, 303);
+                header('Location: index.php?page=login&logged_out=1', true, 303);
                 exit;
             }
         }

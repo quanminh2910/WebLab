@@ -6,7 +6,7 @@
     <title>Contact &amp; Booking | Mây Spa</title>
     <meta name="description" content="Contact Mây Spa in Ho Chi Minh City. Find our address, phone, email, and opening hours, or book a treatment with your preferred specialist.">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="public/css/style.css">
 </head>
 <body>
     <?php require_once __DIR__ . '/partials/header.php'; ?>
@@ -32,7 +32,7 @@
                         <dd><a href="mailto:quan.nguyenrandomword@hcmut.edu.vn">quan.nguyenrandomword@hcmut.edu.vn</a></dd>
                         <dt>Opening hours</dt>
                         <dd class="mb-0">Every day, 09:00–18:00<br>
-                            <a href="specialists.php">See each specialist's working hours</a></dd>
+                            <a href="index.php?page=specialists">See each specialist's working hours</a></dd>
                     </dl>
                 </div>
             </section>
@@ -47,8 +47,8 @@
 
                     <?php if ($services !== []): ?>
                         <?php // availability.js loads the times; it shows this form once JavaScript is running. ?>
-                        <form id="availability-form" method="post" action="contact.php#booking"
-                              data-times-url="available_times.php" data-specialists-url="specialists_for_service.php" hidden>
+                        <form id="availability-form" method="post" action="index.php?page=contact#booking"
+                              data-times-url="index.php?page=available_times" data-specialists-url="index.php?page=specialists_for_service" hidden>
                             <?php if ($token !== null): ?>
                                 <input type="hidden" name="csrf_token" value="<?= escapeHtml($token) ?>">
                             <?php endif; ?>
@@ -83,7 +83,7 @@
                             <?php if ($authenticatedUser !== null): ?>
                                 <button id="confirm-booking" class="btn btn-primary" type="submit" disabled>Confirm appointment</button>
                             <?php else: ?>
-                                <a class="btn btn-primary" href="login.php">Log in to book</a>
+                                <a class="btn btn-primary" href="index.php?page=login">Log in to book</a>
                             <?php endif; ?>
                         </form>
                         <noscript><p>Enable JavaScript to check available times, or call us to book.</p></noscript>
@@ -98,7 +98,7 @@
     <?php require_once __DIR__ . '/partials/footer.php'; ?>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/script.js"></script>
-    <script src="js/availability.js"></script>
+    <script src="public/js/script.js"></script>
+    <script src="public/js/availability.js"></script>
 </body>
 </html>

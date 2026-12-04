@@ -22,7 +22,7 @@ try {
         // Same booking rules as the service page: login, CSRF token, valid selection,
         // and bookAppointment() re-checks the time inside a transaction (no double booking).
         if ($authenticatedUser === null) {
-            header('Location: login.php', true, 303);
+            header('Location: index.php?page=login', true, 303);
             exit;
         }
         $selectedService = (int) ($_POST['service_id'] ?? 0);
@@ -37,7 +37,7 @@ try {
                 $startTime = $_POST['start_time'] ?? '';
                 bookAppointment((int) $authenticatedUser['id'], $serviceId, $staffId, $day, is_string($startTime) ? $startTime : '');
                 setAuthFlash('Your appointment is confirmed.');
-                header('Location: my_appointments.php', true, 303);
+                header('Location: index.php?page=my_appointments', true, 303);
                 exit;
             } catch (InvalidArgumentException $error) {
                 http_response_code(400);

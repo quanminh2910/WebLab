@@ -9,7 +9,7 @@
         <div class="alert alert-danger" role="alert">Please correct the highlighted fields.</div>
     <?php endif; ?>
     <?php if ($token !== null): ?>
-        <form method="post" action="register.php<?= escapeHtml($serviceQuery) ?>" class="auth-form" data-validate>
+        <form method="post" action="index.php?page=register<?= escapeHtml($serviceQuery) ?>" class="auth-form" data-validate>
             <input type="hidden" name="csrf_token" value="<?= escapeHtml($token) ?>">
             <div class="mb-3">
                 <label for="full-name" class="form-label">Full name</label>
@@ -35,6 +35,6 @@
             <button type="submit" class="btn btn-primary w-100">Create Account</button>
         </form>
     <?php endif; ?>
-    <p class="auth-links mb-0 mt-4">Already have an account? <a href="login.php<?= escapeHtml($serviceQuery) ?>">Log in</a></p>
+    <p class="auth-links mb-0 mt-4">Already have an account? <a href="index.php?page=login<?= escapeHtml($serviceQuery) ?>">Log in</a></p>
 </section>
 <?php require __DIR__ . '/partials/management_footer.php'; ?>

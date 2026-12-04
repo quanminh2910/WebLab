@@ -22,7 +22,7 @@ if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
     }
 }
 
-$breadcrumbs = ['My Account' => '../public/dashboard.php', 'Manage Services' => null];
+$breadcrumbs = ['My Account' => 'index.php?page=dashboard', 'Manage Services' => null];
 
 // View: hand the data to views/manage_services.php
 render('manage_services', [

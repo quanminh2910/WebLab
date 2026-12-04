@@ -38,7 +38,7 @@ try {
                 . 'mark a visit completed after it starts, or cancel it before it starts.';
         } else {
             setManagementFlash('Appointment #' . $id . ' marked as ' . $newStatus . '.');
-            header('Location: manage_appointments.php?' . $filterQuery, true, 303);
+            header('Location: index.php?page=manage_appointments&' . $filterQuery, true, 303);
             exit;
         }
     } elseif (!in_array($method, ['GET', 'HEAD'], true)) {
@@ -56,7 +56,7 @@ try {
 }
 $flashMessage = pullManagementFlash();
 
-$breadcrumbs = ['My Account' => '../public/dashboard.php', 'Manage Appointments' => null];
+$breadcrumbs = ['My Account' => 'index.php?page=dashboard', 'Manage Appointments' => null];
 
 // View: hand the data to views/manage_appointments.php
 render('manage_appointments', [

@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", function () {
     async function loadServices(signal) {
         const criteria = new URLSearchParams({ q: searchInput.value.trim(), category: searchButton.value });
         try {
-            const response = await fetch(`search_services.php?${criteria}`, { signal });
+            const response = await fetch(`index.php?page=search_services&${criteria}`, { signal });
             if (!response.ok) throw new Error("Search request failed");
             const cards = await response.text();
             if (signal.aborted) return;
@@ -152,7 +152,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     searchInput.addEventListener("input", () => scheduleSearch(200));
     searchRecovery.addEventListener("submit", event => {
-        if (window.location.search) return; // A normal GET also clears filters stored in the URL.
+        // If the URL itself holds a search (?q= or &category=), let the normal GET reload clear it.
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has("q") || urlParams.has("category")) return;
         event.preventDefault();
         searchInput.value = "";
         searchInput.focus();

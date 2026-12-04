@@ -77,7 +77,7 @@ $fields = [
         </div>
         <div class="col-12 management-actions d-flex flex-wrap gap-2 mt-4">
             <button type="submit" class="btn btn-primary" <?= ($categories === [] || $images === []) ? 'disabled' : '' ?>><?= $isEdit ? 'Save Changes' : 'Create Service' ?></button>
-            <a href="manage_services.php" class="btn btn-outline-secondary">Cancel</a>
+            <a href="index.php?page=manage_services" class="btn btn-outline-secondary">Cancel</a>
         </div>
     </div>
 </form>

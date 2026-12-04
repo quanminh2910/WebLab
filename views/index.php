@@ -12,7 +12,7 @@
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
         rel="stylesheet"
     >
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="public/css/style.css">
 </head>
 <body>
     <?php require_once __DIR__ . '/partials/header.php'; ?>
@@ -36,7 +36,7 @@
                     <div class="featured-panel row g-0 align-items-stretch">
                         <div class="col-lg-6">
                             <img
-                                src="images/<?= escapeHtml(rawurlencode(basename($featuredService['image']))) ?>"
+                                src="public/images/<?= escapeHtml(rawurlencode(basename($featuredService['image']))) ?>"
                                 class="featured-image"
                                 alt="<?= escapeHtml($featuredService['name']) ?>"
                             >
@@ -50,7 +50,7 @@
                                 <span class="featured-price"><?= escapeHtml(formatServicePrice($featuredService)) ?></span>
                             </div>
                             <a
-                                href="../pages/item_details.php?service=<?= escapeHtml(rawurlencode($featuredService['slug'])) ?>"
+                                href="index.php?page=service&service=<?= escapeHtml(rawurlencode($featuredService['slug'])) ?>"
                                 class="btn btn-light align-self-start"
                             >
                                 View <?= escapeHtml($featuredService['name']) ?>
@@ -72,6 +72,7 @@
                 <?php else: ?>
                     <div class="catalog-controls mx-auto mb-4">
                         <form id="service-search" role="search" method="get" action="index.php#items">
+                            <input type="hidden" name="page" value="home">
                             <label class="form-label fw-semibold" for="service-search-input">Search services</label>
                             <div class="d-flex gap-2">
                                 <input
@@ -123,6 +124,7 @@
                             } ?>
                         </p>
                         <form id="search-recovery" method="get" action="index.php#items" class="text-center"<?= $services ? ' hidden' : '' ?>>
+                            <input type="hidden" name="page" value="home">
                             <button class="btn btn-outline-secondary mt-2" type="submit">Clear search and filters</button>
                         </form>
                     </div>
@@ -142,6 +144,6 @@
     <script
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
     ></script>
-    <script src="js/script.js"></script>
+    <script src="public/js/script.js"></script>
 </body>
 </html>

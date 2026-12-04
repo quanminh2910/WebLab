@@ -9,8 +9,8 @@ require __DIR__ . '/partials/management_header.php';
     <p role="alert">Administrator access is required to manage services.</p>
     <p>You can still explore our treatments and view your account.</p>
     <div class="management-actions mt-4">
-        <a href="dashboard.php" class="btn btn-primary">My Account</a>
-        <a href="index.php#items" class="btn btn-outline-secondary">Explore Services</a>
+        <a href="index.php?page=dashboard" class="btn btn-primary">My Account</a>
+        <a href="index.php?page=home#items" class="btn btn-outline-secondary">Explore Services</a>
     </div>
 </section>
 <?php require __DIR__ . '/partials/management_footer.php'; ?>

@@ -29,11 +29,9 @@ if (availabilityForm) {
         const { signal } = activeRequest;
         status.textContent = "Checking available times…";
         const url = new URL(availabilityForm.dataset.timesUrl, document.baseURI);
-        url.search = new URLSearchParams({
-            service_id: availabilityForm.elements.service_id.value,
-            staff_id: staff.value,
-            date: date.value
-        });
+        url.searchParams.set("service_id", availabilityForm.elements.service_id.value);
+        url.searchParams.set("staff_id", staff.value);
+        url.searchParams.set("date", date.value);
         try {
             const response = await fetch(url, { signal });
             const data = await response.json();
@@ -80,7 +78,7 @@ if (availabilityForm) {
             status.textContent = "Loading specialists…";
             try {
                 const url = new URL(availabilityForm.dataset.specialistsUrl, document.baseURI);
-                url.search = new URLSearchParams({ service_id: service.value });
+                url.searchParams.set("service_id", service.value);
                 const response = await fetch(url);
                 const data = await response.json();
                 if (!response.ok) {

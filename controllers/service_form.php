@@ -74,7 +74,7 @@ if ($pageError === null) {
                         setManagementFlash('Service created successfully.');
                     }
                     if ($pageError === null) {
-                        header('Location: manage_services.php', true, 303);
+                        header('Location: index.php?page=manage_services', true, 303);
                         exit;
                     }
                 }
@@ -95,7 +95,7 @@ if ($pageError === null) {
     }
 }
 
-$breadcrumbs = ['My Account' => '../public/dashboard.php', 'Manage Services' => '../public/manage_services.php', $pageTitle => null];
+$breadcrumbs = ['My Account' => 'index.php?page=dashboard', 'Manage Services' => 'index.php?page=manage_services', $pageTitle => null];
 
 // View: hand the data to views/service_form.php
 render('service_form', [

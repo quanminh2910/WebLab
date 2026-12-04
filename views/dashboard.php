@@ -8,7 +8,7 @@
 <?php if ($flashMessage !== null): ?><div class="alert alert-success" role="status"><?= escapeHtml($flashMessage) ?></div><?php endif; ?>
 <?php if ($errorMessage !== null): ?>
     <div class="alert alert-danger" role="alert"><?= escapeHtml($errorMessage) ?></div>
-    <a href="dashboard.php" class="btn btn-outline-secondary">Try Again</a>
+    <a href="index.php?page=dashboard" class="btn btn-outline-secondary">Try Again</a>
 <?php elseif ($authenticatedUser !== null): ?>
     <section class="management-panel auth-dashboard" aria-labelledby="account-heading">
         <h2 id="account-heading" class="h4 mb-3">Your Account</h2>
@@ -27,11 +27,11 @@
             <p>You can explore services, book appointments, and cancel your upcoming visits.</p>
         <?php endif; ?>
         <div class="management-actions mt-4">
-            <a href="index.php#items" class="btn btn-primary">Explore Services</a>
-            <a href="my_appointments.php" class="btn btn-outline-primary">My Appointments</a>
-            <?php if ($authenticatedUser['role'] === 'admin'): ?><a href="manage_services.php" class="btn btn-outline-primary">Manage Services</a>
-                <a href="manage_appointments.php" class="btn btn-outline-primary">Manage Appointments</a><?php endif; ?>
-            <form method="post" action="logout.php" class="m-0">
+            <a href="index.php?page=home#items" class="btn btn-primary">Explore Services</a>
+            <a href="index.php?page=my_appointments" class="btn btn-outline-primary">My Appointments</a>
+            <?php if ($authenticatedUser['role'] === 'admin'): ?><a href="index.php?page=manage_services" class="btn btn-outline-primary">Manage Services</a>
+                <a href="index.php?page=manage_appointments" class="btn btn-outline-primary">Manage Appointments</a><?php endif; ?>
+            <form method="post" action="index.php?page=logout" class="m-0">
                 <input type="hidden" name="csrf_token" value="<?= escapeHtml($token) ?>">
                 <button type="submit" class="btn btn-outline-secondary">Log Out</button>
             </form>

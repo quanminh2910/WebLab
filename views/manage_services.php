@@ -4,7 +4,7 @@
         <h1>Manage Services</h1>
         <p class="mb-0">Add and update treatments in the public service catalog.</p>
     </div>
-    <a href="service_form.php" class="btn btn-primary">Add Service</a>
+    <a href="index.php?page=service_form" class="btn btn-primary">Add Service</a>
 </div>
 
 <?php if ($flashMessage !== null): ?>
@@ -17,7 +17,7 @@
     <div class="management-panel">
         <h2 class="h4">No services yet</h2>
         <p>Add your first treatment to display it in the catalog.</p>
-        <a href="service_form.php" class="btn btn-primary">Add Service</a>
+        <a href="index.php?page=service_form" class="btn btn-primary">Add Service</a>
     </div>
 <?php else: ?>
     <section class="management-panel" aria-labelledby="service-list-heading">
@@ -48,9 +48,9 @@
                             <td><?= escapeHtml(formatServicePrice($service)) ?></td>
                             <td>
                                 <div class="management-actions">
-                                    <a class="btn btn-sm btn-outline-secondary" href="../pages/item_details.php?service=<?= escapeHtml(rawurlencode($service['slug'])) ?>" aria-label="View <?= escapeHtml($service['name']) ?>">View</a>
-                                    <a class="btn btn-sm btn-outline-primary" href="service_form.php?id=<?= escapeHtml($service['id']) ?>" aria-label="Edit <?= escapeHtml($service['name']) ?>">Edit</a>
-                                    <a class="btn btn-sm btn-danger" href="delete_service.php?id=<?= escapeHtml($service['id']) ?>" aria-label="Delete <?= escapeHtml($service['name']) ?>">Delete</a>
+                                    <a class="btn btn-sm btn-outline-secondary" href="index.php?page=service&service=<?= escapeHtml(rawurlencode($service['slug'])) ?>" aria-label="View <?= escapeHtml($service['name']) ?>">View</a>
+                                    <a class="btn btn-sm btn-outline-primary" href="index.php?page=service_form&id=<?= escapeHtml($service['id']) ?>" aria-label="Edit <?= escapeHtml($service['name']) ?>">Edit</a>
+                                    <a class="btn btn-sm btn-danger" href="index.php?page=delete_service&id=<?= escapeHtml($service['id']) ?>" aria-label="Delete <?= escapeHtml($service['name']) ?>">Delete</a>
                                 </div>
                             </td>
                         </tr>
@@ -61,5 +61,5 @@
     </section>
 <?php endif; ?>
 
-<p class="mt-4 mb-0"><a href="index.php#items" class="btn btn-outline-secondary">Back to Public Catalog</a></p>
+<p class="mt-4 mb-0"><a href="index.php?page=home#items" class="btn btn-outline-secondary">Back to Public Catalog</a></p>
 <?php require __DIR__ . '/partials/management_footer.php'; ?>

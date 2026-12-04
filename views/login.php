@@ -6,7 +6,7 @@
     <?php if ($errorMessage !== null): ?><div class="alert alert-danger" role="alert"><?= escapeHtml($errorMessage) ?></div><?php endif; ?>
     <?php if ($errors !== []): ?><div class="alert alert-danger" role="alert">Please correct the highlighted fields.</div><?php endif; ?>
     <?php if ($token !== null): ?>
-        <form method="post" action="login.php<?= escapeHtml($serviceQuery) ?>" class="auth-form" data-validate>
+        <form method="post" action="index.php?page=login<?= escapeHtml($serviceQuery) ?>" class="auth-form" data-validate>
             <input type="hidden" name="csrf_token" value="<?= escapeHtml($token) ?>">
             <div class="mb-3">
                 <label for="login-email" class="form-label">Email address</label>
@@ -21,6 +21,6 @@
             <button type="submit" class="btn btn-primary w-100">Log In</button>
         </form>
     <?php endif; ?>
-    <p class="auth-links mb-0 mt-4">New here? <a href="register.php<?= escapeHtml($serviceQuery) ?>">Create an account</a></p>
+    <p class="auth-links mb-0 mt-4">New here? <a href="index.php?page=register<?= escapeHtml($serviceQuery) ?>">Create an account</a></p>
 </section>
 <?php require __DIR__ . '/partials/management_footer.php'; ?>

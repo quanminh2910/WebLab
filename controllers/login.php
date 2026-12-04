@@ -11,8 +11,8 @@ $errorMessage = null;
 $flashMessage = null;
 $token = null;
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
-$serviceQuery = validServiceSlug($_GET['service'] ?? null) ? '?service=' . rawurlencode($_GET['service']) : '';
-$destination = $serviceQuery === '' ? 'dashboard.php' : '../pages/item_details.php' . $serviceQuery . '#availability';
+$serviceQuery = validServiceSlug($_GET['service'] ?? null) ? '&service=' . rawurlencode($_GET['service']) : '';
+$destination = $serviceQuery === '' ? 'index.php?page=dashboard' : 'index.php?page=service' . $serviceQuery . '#availability';
 
 try {
     startSpaSession();

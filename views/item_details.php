@@ -14,7 +14,7 @@
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
         rel="stylesheet"
     >
-    <link rel="stylesheet" href="../public/css/style.css">
+    <link rel="stylesheet" href="public/css/style.css">
 </head>
 <body>
     <?php require_once __DIR__ . '/partials/header.php'; ?>
@@ -26,7 +26,7 @@
             <div class="row align-items-center gy-4 gx-md-5">
                 <div class="col-md-6">
                     <img
-                        src="../public/images/<?= escapeHtml(rawurlencode(basename($service['image']))) ?>"
+                        src="public/images/<?= escapeHtml(rawurlencode(basename($service['image']))) ?>"
                         class="item-detail-image img-fluid rounded shadow-sm"
                         alt="<?= escapeHtml($service['name']) ?>"
                     >
@@ -53,8 +53,8 @@
                         <?php elseif (!$specialists): ?>
                             <p>There are currently no specialists assigned to this service.</p>
                         <?php else: ?>
-                            <form id="availability-form" action="?service=<?= rawurlencode($serviceKey) ?>#availability"
-                                  method="post" data-times-url="../public/available_times.php" hidden>
+                            <form id="availability-form" action="index.php?page=service&service=<?= rawurlencode($serviceKey) ?>#availability"
+                                  method="post" data-times-url="index.php?page=available_times" hidden>
                                 <input type="hidden" name="service_id" value="<?= (int) $service['id'] ?>">
                                 <?php if ($authenticatedUser !== null): ?>
                                     <input type="hidden" name="csrf_token" value="<?= escapeHtml($bookingToken) ?>">
@@ -80,14 +80,14 @@
                                 <?php if ($authenticatedUser !== null): ?>
                                     <button id="confirm-booking" class="btn btn-primary" type="submit" disabled>Confirm appointment</button>
                                 <?php else: ?>
-                                    <a class="btn btn-primary" href="../public/login.php?service=<?= rawurlencode($serviceKey) ?>">Log in to book</a>
+                                    <a class="btn btn-primary" href="index.php?page=login&service=<?= rawurlencode($serviceKey) ?>">Log in to book</a>
                                 <?php endif; ?>
                             </form>
                             <noscript><p>Enable JavaScript to check available times and book an appointment.</p></noscript>
                         <?php endif; ?>
                     </section>
                     <div class="d-flex flex-wrap gap-2 mt-4">
-                        <a href="../public/index.php#items" class="btn btn-outline-secondary">
+                        <a href="index.php?page=home#items" class="btn btn-outline-secondary">
                             Back to Services
                         </a>
                     </div>
@@ -97,7 +97,7 @@
             <div class="text-center py-5">
                 <h1><?= escapeHtml($errorTitle) ?></h1>
                 <p role="alert"><?= escapeHtml($errorMessage) ?></p>
-                <a href="../public/index.php#items" class="btn btn-primary">
+                <a href="index.php?page=home#items" class="btn btn-primary">
                     Back to Services
                 </a>
             </div>
@@ -109,7 +109,7 @@
     <script
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
     ></script>
-    <script src="../public/js/script.js"></script>
-    <script src="../public/js/availability.js"></script>
+    <script src="public/js/script.js"></script>
+    <script src="public/js/availability.js"></script>
 </body>
 </html>

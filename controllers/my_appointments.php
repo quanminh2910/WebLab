@@ -26,7 +26,7 @@ try {
             $errorMessage = 'This appointment cannot be cancelled. You can cancel your own appointments before they start.';
         } else {
             setAuthFlash('Your appointment has been cancelled.');
-            header('Location: my_appointments.php', true, 303);
+            header('Location: index.php?page=my_appointments', true, 303);
             exit;
         }
     } elseif (!in_array($method, ['GET', 'HEAD'], true)) {
@@ -44,7 +44,7 @@ try {
     $errorMessage = 'Your appointments are temporarily unavailable. Please try again shortly.';
 }
 
-$breadcrumbs = ['My Account' => '../public/dashboard.php', 'My Appointments' => null];
+$breadcrumbs = ['My Account' => 'index.php?page=dashboard', 'My Appointments' => null];
 
 // View: hand the data to views/my_appointments.php
 render('my_appointments', [

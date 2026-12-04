@@ -44,7 +44,7 @@ function requireAuthenticatedUser(): array
     $user = currentUser();
 
     if ($user === null) { // not authenticated, redirect to login
-        header('Location: ../public/login.php', true, 302);
+        header('Location: index.php?page=login', true, 302);
         exit;
     }
 

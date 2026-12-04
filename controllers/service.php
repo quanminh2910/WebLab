@@ -57,7 +57,7 @@ if ($service !== null) {
         $bookingToken = $authenticatedUser !== null ? csrfToken() : null;
         if ($method === 'POST') {
             if ($authenticatedUser === null) {
-                header('Location: ../public/login.php?service=' . rawurlencode($serviceKey), true, 303);
+                header('Location: index.php?page=login&service=' . rawurlencode($serviceKey), true, 303);
                 exit;
             }
             if (!validCsrfToken($_POST['csrf_token'] ?? null)) {
@@ -73,7 +73,7 @@ if ($service !== null) {
                 bookAppointment((int) $authenticatedUser['id'], $serviceId, $selectedStaff, $day,
                     is_string($startTime) ? $startTime : '');
                 setAuthFlash('Your appointment is confirmed.');
-                header('Location: ../public/my_appointments.php', true, 303);
+                header('Location: index.php?page=my_appointments', true, 303);
                 exit;
             }
         }
@@ -95,11 +95,11 @@ $pageTitle = $service !== null ? $service['name'] . ' – ' . formatServiceDurat
 // Home → Services → Category → Service. The category link opens the catalog already filtered.
 $breadcrumbs = $service !== null
     ? [
-        'Services' => '../public/index.php#items',
-        $service['category_name'] => '../public/index.php?category=' . rawurlencode($service['category_slug']) . '#items',
+        'Services' => 'index.php?page=home#items',
+        $service['category_name'] => 'index.php?page=home&category=' . rawurlencode($service['category_slug']) . '#items',
         $service['name'] => null,
     ]
-    : ['Services' => '../public/index.php#items', $errorTitle => null];
+    : ['Services' => 'index.php?page=home#items', $errorTitle => null];
 
 // View: hand the data to views/item_details.php
 render('item_details', [

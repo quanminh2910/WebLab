@@ -1,19 +1,19 @@
 <?php
 // The controller passes $authenticatedUser (null when logged out); the menu changes with it.
 $navigationUser = $authenticatedUser ?? null;
-$currentPage = basename($_SERVER['SCRIPT_NAME']);
-$isHomePage = $currentPage === 'index.php';
-$catalogHref = $isHomePage ? '' : '../public/index.php';
-$isItemPage = $currentPage === 'item_details.php';
-$isManagementPage = in_array($currentPage, ['manage_services.php', 'service_form.php', 'delete_service.php'], true);
+$currentPage = CURRENT_PAGE; // set by the front controller (index.php), e.g. 'specialists'
+$isHomePage = $currentPage === 'home';
+$catalogHref = $isHomePage ? '' : 'index.php?page=home';
+$isItemPage = $currentPage === 'service';
+$isManagementPage = in_array($currentPage, ['manage_services', 'service_form', 'delete_service'], true);
 ?>
 <a class="skip-link visually-hidden-focusable" href="#main-content">Skip to main content</a>
 <header>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Main navigation">
         <div class="container">
-            <a class="navbar-brand" href="../public/index.php">
+            <a class="navbar-brand" href="index.php?page=home">
                 <img
-                    src="../public/images/logo.png"
+                    src="public/images/logo.png"
                     class="site-logo"
                     alt=""
                     width="48"
@@ -40,7 +40,7 @@ $isManagementPage = in_array($currentPage, ['manage_services.php', 'service_form
                         <a
                             class="nav-link<?= $isHomePage ? ' active' : '' ?>"
                             <?= $isHomePage ? 'aria-current="page"' : '' ?>
-                            href="../public/index.php"
+                            href="index.php?page=home"
                         >
                             Home
                         </a>
@@ -54,9 +54,9 @@ $isManagementPage = in_array($currentPage, ['manage_services.php', 'service_form
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link<?= $currentPage === 'specialists.php' ? ' active' : '' ?>"
-                           <?= $currentPage === 'specialists.php' ? 'aria-current="page"' : '' ?>
-                           href="../public/specialists.php">Specialists</a>
+                        <a class="nav-link<?= $currentPage === 'index.php?page=specialists' ? ' active' : '' ?>"
+                           <?= $currentPage === 'index.php?page=specialists' ? 'aria-current="page"' : '' ?>
+                           href="index.php?page=specialists">Specialists</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="<?= $catalogHref ?>#service-search-input">
@@ -64,21 +64,21 @@ $isManagementPage = in_array($currentPage, ['manage_services.php', 'service_form
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link<?= $currentPage === 'about.php' ? ' active' : '' ?>"
-                           <?= $currentPage === 'about.php' ? 'aria-current="page"' : '' ?>
-                           href="../public/about.php">About</a>
+                        <a class="nav-link<?= $currentPage === 'index.php?page=about' ? ' active' : '' ?>"
+                           <?= $currentPage === 'index.php?page=about' ? 'aria-current="page"' : '' ?>
+                           href="index.php?page=about">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link<?= $currentPage === 'contact.php' ? ' active' : '' ?>"
-                           <?= $currentPage === 'contact.php' ? 'aria-current="page"' : '' ?>
-                           href="../public/contact.php">Contact</a>
+                        <a class="nav-link<?= $currentPage === 'index.php?page=contact' ? ' active' : '' ?>"
+                           <?= $currentPage === 'index.php?page=contact' ? 'aria-current="page"' : '' ?>
+                           href="index.php?page=contact">Contact</a>
                     </li>
                     <?php if (($navigationUser['role'] ?? null) === 'admin'): ?>
                         <?php
                         // Admin pages are grouped in one dropdown to keep the menu short.
                         $adminLinks = [
-                            'manage_services.php' => 'Manage Services',
-                            'manage_appointments.php' => 'Manage Appointments',
+                            'manage_services' => 'Manage Services',
+                            'manage_appointments' => 'Manage Appointments',
                         ];
                         $isAdminPage = $isManagementPage || isset($adminLinks[$currentPage]);
                         ?>
@@ -90,7 +90,7 @@ $isManagementPage = in_array($currentPage, ['manage_services.php', 'service_form
                                     <li>
                                         <a class="dropdown-item<?= $currentPage === $file ? ' active' : '' ?>"
                                            <?= $currentPage === $file ? 'aria-current="page"' : '' ?>
-                                           href="../public/<?= $file ?>"><?= $label ?></a>
+                                           href="index.php?page=<?= $file ?>"><?= $label ?></a>
                                     </li>
                                 <?php endforeach; ?>
                             </ul>
@@ -98,20 +98,20 @@ $isManagementPage = in_array($currentPage, ['manage_services.php', 'service_form
                     <?php endif; ?>
                     <?php if ($navigationUser !== null): ?>
                         <li class="nav-item">
-                            <a class="nav-link<?= $currentPage === 'dashboard.php' ? ' active' : '' ?>"
-                               <?= $currentPage === 'dashboard.php' ? 'aria-current="page"' : '' ?>
-                               href="../public/dashboard.php">My Account</a>
+                            <a class="nav-link<?= $currentPage === 'index.php?page=dashboard' ? ' active' : '' ?>"
+                               <?= $currentPage === 'index.php?page=dashboard' ? 'aria-current="page"' : '' ?>
+                               href="index.php?page=dashboard">My Account</a>
                         </li>
                     <?php else: ?>
                         <li class="nav-item">
-                            <a class="nav-link<?= $currentPage === 'login.php' ? ' active' : '' ?>"
-                               <?= $currentPage === 'login.php' ? 'aria-current="page"' : '' ?>
-                               href="../public/login.php">Log In</a>
+                            <a class="nav-link<?= $currentPage === 'index.php?page=login' ? ' active' : '' ?>"
+                               <?= $currentPage === 'index.php?page=login' ? 'aria-current="page"' : '' ?>
+                               href="index.php?page=login">Log In</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link<?= $currentPage === 'register.php' ? ' active' : '' ?>"
-                               <?= $currentPage === 'register.php' ? 'aria-current="page"' : '' ?>
-                               href="../public/register.php">Register</a>
+                            <a class="nav-link<?= $currentPage === 'index.php?page=register' ? ' active' : '' ?>"
+                               <?= $currentPage === 'index.php?page=register' ? 'aria-current="page"' : '' ?>
+                               href="index.php?page=register">Register</a>
                         </li>
                     <?php endif; ?>
                 </ul>

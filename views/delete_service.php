@@ -2,7 +2,7 @@
 <?php if ($errorTitle !== null): ?>
     <h1><?= escapeHtml($errorTitle) ?></h1>
     <div class="alert alert-danger" role="alert"><?= escapeHtml($errorMessage) ?></div>
-    <a href="manage_services.php" class="btn btn-outline-secondary">Back to Manage Services</a>
+    <a href="index.php?page=manage_services" class="btn btn-outline-secondary">Back to Manage Services</a>
 <?php else: ?>
     <div class="management-heading">
         <div>
@@ -26,7 +26,7 @@
         <?php if ($formError !== null): ?>
             <div class="alert alert-danger" id="delete-error" role="alert"><?= escapeHtml($formError) ?></div>
         <?php endif; ?>
-        <form method="post" action="delete_service.php?id=<?= escapeHtml($service['id']) ?>" aria-describedby="delete-warning<?= $formError !== null ? ' delete-error' : '' ?>">
+        <form method="post" action="index.php?page=delete_service&id=<?= escapeHtml($service['id']) ?>" aria-describedby="delete-warning<?= $formError !== null ? ' delete-error' : '' ?>">
             <input type="hidden" name="csrf_token" value="<?= escapeHtml($token) ?>">
             <div class="form-check">
                 <input class="form-check-input" type="checkbox" name="confirm_delete" id="confirm-delete" value="1" required>
@@ -34,7 +34,7 @@
             </div>
             <div class="management-actions">
                 <button class="btn btn-danger" type="submit">Delete Service</button>
-                <a class="btn btn-outline-secondary" href="manage_services.php">Cancel</a>
+                <a class="btn btn-outline-secondary" href="index.php?page=manage_services">Cancel</a>
             </div>
         </form>
     </section>

@@ -10,13 +10,13 @@ $errors = [];
 $errorMessage = null;
 $token = null;
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
-$serviceQuery = validServiceSlug($_GET['service'] ?? null) ? '?service=' . rawurlencode($_GET['service']) : '';
+$serviceQuery = validServiceSlug($_GET['service'] ?? null) ? '&service=' . rawurlencode($_GET['service']) : '';
 
 try {
     startSpaSession();
     $authenticatedUser = currentUser();
     if ($authenticatedUser !== null) {
-        header('Location: dashboard.php', true, 303);
+        header('Location: index.php?page=dashboard', true, 303);
         exit;
     }
     if (!in_array($method, ['GET', 'POST'], true)) {
@@ -42,7 +42,7 @@ try {
                     // Public registration always creates a customer, regardless of submitted fields.
                     createUser($values, $validation['password'], 'customer');
                     setAuthFlash('Registration successful. Please log in.');
-                    header('Location: login.php' . $serviceQuery, true, 303);
+                    header('Location: index.php?page=login' . $serviceQuery, true, 303);
                     exit;
                 }
             }

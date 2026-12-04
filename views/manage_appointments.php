@@ -13,7 +13,8 @@
     <div class="alert alert-danger" role="alert"><?= escapeHtml($errorMessage) ?></div>
 <?php endif; ?>
 
-<form method="get" action="manage_appointments.php" class="management-panel row g-3 align-items-end mb-4">
+<form method="get" action="index.php" class="management-panel row g-3 align-items-end mb-4">
+    <input type="hidden" name="page" value="manage_appointments">
     <div class="col-sm-4">
         <label for="status-filter" class="form-label">Status</label>
         <select id="status-filter" name="status" class="form-select">
@@ -28,7 +29,7 @@
     </div>
     <div class="col-sm-4 d-flex gap-2">
         <button type="submit" class="btn btn-primary">Filter</button>
-        <a href="manage_appointments.php" class="btn btn-outline-secondary">Clear</a>
+        <a href="index.php?page=manage_appointments" class="btn btn-outline-secondary">Clear</a>
     </div>
 </form>
 
@@ -73,7 +74,7 @@
                             <td><span class="status-badge status-<?= $appointment['status'] ?>"><?= ucfirst($appointment['status']) ?></span></td>
                             <td>
                                 <?php if ($isBooked): ?>
-                                    <form method="post" action="manage_appointments.php?<?= escapeHtml($filterQuery) ?>" class="m-0">
+                                    <form method="post" action="index.php?page=manage_appointments&<?= escapeHtml($filterQuery) ?>" class="m-0">
                                         <input type="hidden" name="csrf_token" value="<?= escapeHtml($token) ?>">
                                         <input type="hidden" name="appointment_id" value="<?= (int) $appointment['id'] ?>">
                                         <?php if ($hasStarted): ?>

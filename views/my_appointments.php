@@ -4,7 +4,7 @@
         <h1>My Appointments</h1>
         <p class="mb-0">Times are shown in Ho Chi Minh City time. You can cancel an appointment before it starts.</p>
     </div>
-    <a href="index.php#items" class="btn btn-primary">Explore Services</a>
+    <a href="index.php?page=home#items" class="btn btn-primary">Explore Services</a>
 </div>
 <?php if ($flashMessage !== null): ?>
     <p class="alert alert-success" role="status"><?= escapeHtml($flashMessage) ?></p>
@@ -32,7 +32,7 @@
                         <?php if ($appointment['upcoming']): ?>
                             <details>
                                 <summary>Cancel appointment</summary>
-                                <form method="post" action="my_appointments.php" class="mt-2">
+                                <form method="post" action="index.php?page=my_appointments" class="mt-2">
                                     <input type="hidden" name="csrf_token" value="<?= escapeHtml($token) ?>">
                                     <input type="hidden" name="appointment_id" value="<?= (int) $appointment['id'] ?>">
                                     <button type="submit" class="btn btn-sm btn-outline-danger">Confirm cancellation</button>

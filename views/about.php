@@ -6,7 +6,7 @@
     <title>About Us | Mây Spa</title>
     <meta name="description" content="Mây Spa is a calm day spa in Ho Chi Minh City offering massage, facial, wellness, and nail care treatments by experienced specialists.">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="public/css/style.css">
 </head>
 <body>
     <?php require_once __DIR__ . '/partials/header.php'; ?>
@@ -45,7 +45,7 @@
                         <h2 id="hours-heading" class="h4">Opening hours</h2>
                         <p class="mb-2"><strong>Every day, 09:00–18:00</strong></p>
                         <p class="mb-0">Each specialist has their own working days. Check their schedules on the
-                            <a href="specialists.php">Specialists page</a>.</p>
+                            <a href="index.php?page=specialists">Specialists page</a>.</p>
                     </div>
                 </section>
             </div>
@@ -75,9 +75,9 @@
             </section>
 
             <div class="d-flex flex-wrap justify-content-center gap-2 mt-5">
-                <a href="index.php#items" class="btn btn-primary">Explore our services</a>
-                <a href="specialists.php" class="btn btn-outline-secondary">Meet our specialists</a>
-                <a href="contact.php" class="btn btn-outline-secondary">Contact us</a>
+                <a href="index.php?page=home#items" class="btn btn-primary">Explore our services</a>
+                <a href="index.php?page=specialists" class="btn btn-outline-secondary">Meet our specialists</a>
+                <a href="index.php?page=contact" class="btn btn-outline-secondary">Contact us</a>
             </div>
         </div>
     </main>
@@ -85,6 +85,6 @@
     <?php require_once __DIR__ . '/partials/footer.php'; ?>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/script.js"></script>
+    <script src="public/js/script.js"></script>
 </body>
 </html>

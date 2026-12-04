@@ -1,10 +1,10 @@
 <?php
 // Breadcrumb trail. A page sets $breadcrumbs before including this file:
-//   $breadcrumbs = ['Services' => '../public/index.php#items', 'Swedish Massage' => null];
+//   $breadcrumbs = ['Services' => 'index.php?page=home#items', 'Swedish Massage' => null];
 // Each label maps to its link; the last item (the current page) has no link.
-// "Home" is always added first. Links use ../public/ so they work from public/ and pages/.
+// "Home" is always added first.
 if (!empty($breadcrumbs)):
-    $trail = ['Home' => '../public/index.php'] + $breadcrumbs;
+    $trail = ['Home' => 'index.php?page=home'] + $breadcrumbs;
     $lastLabel = array_key_last($trail);
 ?>
 <nav aria-label="Breadcrumb" class="breadcrumb-nav">

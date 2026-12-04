@@ -37,7 +37,7 @@ if (!in_array($method, ['GET', 'HEAD', 'POST'], true)) {
                 $formError = 'Select the confirmation checkbox before deleting this service.';
             } elseif (deleteService((int) $serviceId)) {
                 setManagementFlash('Service deleted successfully.');
-                header('Location: manage_services.php', true, 303);
+                header('Location: index.php?page=manage_services', true, 303);
                 exit;
             } else {
                 http_response_code(404);
@@ -60,7 +60,7 @@ if (!in_array($method, ['GET', 'HEAD', 'POST'], true)) {
 }
 
 $pageTitle = $errorTitle ?? 'Delete Service';
-$breadcrumbs = ['My Account' => '../public/dashboard.php', 'Manage Services' => '../public/manage_services.php', $pageTitle => null];
+$breadcrumbs = ['My Account' => 'index.php?page=dashboard', 'Manage Services' => 'index.php?page=manage_services', $pageTitle => null];
 
 // View: hand the data to views/delete_service.php
 render('delete_service', [

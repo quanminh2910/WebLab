@@ -4,14 +4,14 @@
     <?php if ($errorMessage !== null): ?><div class="alert alert-danger" role="alert"><?= escapeHtml($errorMessage) ?></div><?php endif; ?>
     <?php if ($authenticatedUser !== null && $token !== null): ?>
         <p>Are you sure you want to log out, <?= escapeHtml($authenticatedUser['full_name']) ?>?</p>
-        <form method="post" action="logout.php" class="management-actions">
+        <form method="post" action="index.php?page=logout" class="management-actions">
             <input type="hidden" name="csrf_token" value="<?= escapeHtml($token) ?>">
             <button type="submit" class="btn btn-primary">Log Out</button>
-            <a href="dashboard.php" class="btn btn-outline-secondary">Cancel</a>
+            <a href="index.php?page=dashboard" class="btn btn-outline-secondary">Cancel</a>
         </form>
     <?php elseif ($errorMessage === null): ?>
         <p>You are currently logged out.</p>
-        <a href="login.php" class="btn btn-primary">Log In</a>
+        <a href="index.php?page=login" class="btn btn-primary">Log In</a>
     <?php endif; ?>
 </section>
 <?php require __DIR__ . '/partials/management_footer.php'; ?>
