@@ -12,25 +12,26 @@ $selectedService = null;
 $selectedStaff = null;
 $today = spaLocalNow()->format('Y-m-d');
 $selectedDate = $today;
-
+// The user may be logged in or not; no authentication is required for this page.
 try {
     startSpaSession();
     $authenticatedUser = currentUser();
     $services = fetchServices();
-
-    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    // The user may submit a booking form, which is handled here. It will redirect to the login page if the user is not logged in.
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') { 
         // Same booking rules as the service page: login, CSRF token, valid selection,
         // and bookAppointment() re-checks the time inside a transaction (no double booking).
-        if ($authenticatedUser === null) {
+        if ($authenticatedUser === null) { // if not logged in, redirect to login page with a 303 See Other response
             header('Location: index.php?page=login', true, 303);
             exit;
         }
+        // The user is logged in, so process the booking form.
         $selectedService = (int) ($_POST['service_id'] ?? 0);
         $selectedStaff = (int) ($_POST['staff_id'] ?? 0);
-        if (!validCsrfToken($_POST['csrf_token'] ?? null)) {
+        if (!validCsrfToken($_POST['csrf_token'] ?? null)) {// CSRF token is missing or invalid
             http_response_code(403);
             $bookingError = 'Your booking form expired. Please choose a time again.';
-        } else {
+        } else {// The CSRF token is valid, so try to book the appointment.
             try {
                 [$serviceId, $staffId, $day] = availabilitySelection($_POST, spaLocalNow());
                 $selectedDate = $day->format('Y-m-d');

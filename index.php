@@ -17,8 +17,8 @@ const PAGES = [
     'search_services', 'available_times', 'specialists_for_service',
 ];
 
-$page = $_GET['page'] ?? 'home';
-if (!is_string($page) || !in_array($page, PAGES, true)) {
+$page = $_GET['page'] ?? 'home'; // read the page name from the query string, default to 'home' if not provided
+if (!is_string($page) || !in_array($page, PAGES, true)) { // if the page name is not a string or not in the list of allowed pages, show 404
     $page = 'not_found';
 }
 
