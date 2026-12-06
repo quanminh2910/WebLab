@@ -1,4 +1,4 @@
--- Spa & Beauty Center: Lab 2 catalog and Lab 3 specialist availability.
+-- Mây Spa (Spa & Beauty Center): schema and sample data.
 -- No tables are dropped. Re-importing leaves existing rows unchanged.
 
 CREATE DATABASE IF NOT EXISTS spa_beauty_center
@@ -221,3 +221,27 @@ COMMIT;
 -- MODIFY is safe to re-run and keeps existing 'booked' and 'cancelled' rows.
 ALTER TABLE appointments
     MODIFY status ENUM('booked', 'completed', 'cancelled') NOT NULL DEFAULT 'booked';
+
+-- Demo accounts so the site can be tested straight after import.
+-- Passwords are stored as bcrypt hashes (password_hash in PHP), never as plain text.
+--   Administrator: admin@mayspa.test    / Admin12345
+--   Customer:      customer@mayspa.test / Customer123
+-- INSERT IGNORE keeps any existing account with the same email unchanged.
+INSERT IGNORE INTO users (full_name, email, password_hash, role) VALUES
+    ('Mây Spa Admin', 'admin@mayspa.test', '$2y$10$4mus9uBThUtuaEpbK1vTIOBZTZzBjc.elo4buBqRa0QtR71.EnHXi', 'admin'),
+    ('Demo Customer', 'customer@mayspa.test', '$2y$10$ZQrCgCj0.YbWsZzfixODyuUkA5RMQDYe57P4XOMI4l5hkvsdfxUz6', 'customer');
+
+-- Two sample appointments for the demo customer: one past visit (completed) and one upcoming booking.
+-- Each is added only if the same customer, specialist, and start time are not already stored.
+INSERT INTO appointments (user_id, staff_id, service_id, starts_at, ends_at, status)
+SELECT u.id, sample.staff_id, s.id, sample.starts_at, sample.ends_at, sample.status
+FROM users AS u
+CROSS JOIN (
+    SELECT 1 AS staff_id, 'swedish-massage' AS slug, '2026-11-20 10:00:00' AS starts_at, '2026-11-20 11:00:00' AS ends_at, 'completed' AS status
+    UNION ALL
+    SELECT 2, 'radiance-facial', '2027-01-15 10:00:00', '2027-01-15 11:00:00', 'booked'
+) AS sample
+INNER JOIN services AS s ON s.slug = sample.slug
+WHERE u.email = 'customer@mayspa.test'
+  AND NOT EXISTS (SELECT 1 FROM appointments AS a
+                  WHERE a.user_id = u.id AND a.staff_id = sample.staff_id AND a.starts_at = sample.starts_at);

@@ -30,7 +30,7 @@ try { // load the list of appointments
         $id = filter_var($_POST['appointment_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]); // false if not a positive integer
         $newStatus = $_POST['status'] ?? '';
         if (!validCsrfToken($_POST['csrf_token'] ?? null)) { // CSRF token is missing or invalid
-            http_response_code(403);/
+            http_response_code(403);
             $errorMessage = 'Your form expired. Please try again.';
         } elseif (!$id || !is_string($newStatus) || !in_array($newStatus, ['completed', 'cancelled'], true)) { // invalid ID, or a status other than completed/cancelled
             http_response_code(400);
