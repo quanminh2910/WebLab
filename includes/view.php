@@ -1,9 +1,6 @@
 <?php
-// View helpers (the "V" in MVC).
-// A controller never prints HTML itself. It collects the data, then calls render():
-//
+// View helpers 
 //   render('specialists', ['specialists' => $specialists]);
-//
 // render() turns each array key into a variable ($specialists) and loads views/specialists.php.
 require_once __DIR__ . '/preferences.php';
 

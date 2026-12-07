@@ -54,8 +54,8 @@ $isManagementPage = in_array($currentPage, ['manage_services', 'service_form', '
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link<?= $currentPage === 'index.php?page=specialists' ? ' active' : '' ?>"
-                           <?= $currentPage === 'index.php?page=specialists' ? 'aria-current="page"' : '' ?>
+                        <a class="nav-link<?= $currentPage === 'specialists' ? ' active' : '' ?>"
+                           <?= $currentPage === 'specialists' ? 'aria-current="page"' : '' ?>
                            href="index.php?page=specialists">Specialists</a>
                     </li>
                     <li class="nav-item">
@@ -64,13 +64,13 @@ $isManagementPage = in_array($currentPage, ['manage_services', 'service_form', '
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link<?= $currentPage === 'index.php?page=about' ? ' active' : '' ?>"
-                           <?= $currentPage === 'index.php?page=about' ? 'aria-current="page"' : '' ?>
+                        <a class="nav-link<?= $currentPage === 'about' ? ' active' : '' ?>"
+                           <?= $currentPage === 'about' ? 'aria-current="page"' : '' ?>
                            href="index.php?page=about">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link<?= $currentPage === 'index.php?page=contact' ? ' active' : '' ?>"
-                           <?= $currentPage === 'index.php?page=contact' ? 'aria-current="page"' : '' ?>
+                        <a class="nav-link<?= $currentPage === 'contact' ? ' active' : '' ?>"
+                           <?= $currentPage === 'contact' ? 'aria-current="page"' : '' ?>
                            href="index.php?page=contact">Contact</a>
                     </li>
                     <?php if (($navigationUser['role'] ?? null) === 'admin'): ?>
@@ -98,19 +98,19 @@ $isManagementPage = in_array($currentPage, ['manage_services', 'service_form', '
                     <?php endif; ?>
                     <?php if ($navigationUser !== null): ?>
                         <li class="nav-item">
-                            <a class="nav-link<?= $currentPage === 'index.php?page=dashboard' ? ' active' : '' ?>"
-                               <?= $currentPage === 'index.php?page=dashboard' ? 'aria-current="page"' : '' ?>
+                            <a class="nav-link<?= $currentPage === 'dashboard' ? ' active' : '' ?>"
+                               <?= $currentPage === 'dashboard' ? 'aria-current="page"' : '' ?>
                                href="index.php?page=dashboard">My Account</a>
                         </li>
                     <?php else: ?>
                         <li class="nav-item">
-                            <a class="nav-link<?= $currentPage === 'index.php?page=login' ? ' active' : '' ?>"
-                               <?= $currentPage === 'index.php?page=login' ? 'aria-current="page"' : '' ?>
+                            <a class="nav-link<?= $currentPage === 'login' ? ' active' : '' ?>"
+                               <?= $currentPage === 'login' ? 'aria-current="page"' : '' ?>
                                href="index.php?page=login">Log In</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link<?= $currentPage === 'index.php?page=register' ? ' active' : '' ?>"
-                               <?= $currentPage === 'index.php?page=register' ? 'aria-current="page"' : '' ?>
+                            <a class="nav-link<?= $currentPage === 'register' ? ' active' : '' ?>"
+                               <?= $currentPage === 'register' ? 'aria-current="page"' : '' ?>
                                href="index.php?page=register">Register</a>
                         </li>
                     <?php endif; ?>

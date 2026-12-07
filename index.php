@@ -1,11 +1,7 @@
 <?php
-// FRONT CONTROLLER – every request to the website enters through this one file.
-//
+// FRONT CONTROLLER every request to the website enters through this one file.
 //   index.php?page=specialists  →  controllers/specialists.php
-//
-// The controller asks the models for data, then calls render() to show a view (MVC).
-// Only the page names listed here can be opened. Anything else gets the 404 page, so a
-// visitor can never make PHP load some other file (e.g. ?page=../config/database).
+
 const PAGES = [
     // Public pages
     'home', 'specialists', 'about', 'contact', 'service',
