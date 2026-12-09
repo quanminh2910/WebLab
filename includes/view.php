@@ -2,7 +2,6 @@
 // View helpers 
 //   render('specialists', ['specialists' => $specialists]);
 // render() turns each array key into a variable ($specialists) and loads views/specialists.php.
-require_once __DIR__ . '/preferences.php';
 
 function render(string $view, array $data = []): void
 {

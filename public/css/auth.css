@@ -14,8 +14,6 @@
 .management-page .auth-dashboard { max-width: 900px; }
 .management-page .auth-dashboard dd { overflow-wrap: anywhere; }
 
-[data-theme="dark"] .management-page .auth-links a { color: #f0b4cf; }
-
 @media (max-width: 575.98px) {
     .management-page .auth-panel { padding: 1.25rem; }
     .management-page .auth-dashboard .management-actions > * { flex: 1 1 100%; }

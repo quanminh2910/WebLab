@@ -115,17 +115,6 @@ $isManagementPage = in_array($currentPage, ['manage_services', 'service_form', '
                         </li>
                     <?php endif; ?>
                 </ul>
-
-                <button
-                    id="theme-toggle"
-                    class="theme-toggle btn btn-sm ms-lg-3 mt-3 mt-lg-0"
-                    type="button"
-                    aria-pressed="false"
-                    aria-label="Switch to dark mode"
-                >
-                    <span id="theme-icon" aria-hidden="true">&#9790;</span>
-                    <span id="theme-label">Dark mode</span>
-                </button>
             </div>
         </div>
     </nav>
