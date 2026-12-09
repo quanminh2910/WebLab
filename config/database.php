@@ -1,6 +1,6 @@
 <?php
 
-// Shared settings for the PHP/MySQL integration in Lab 2, Task 2.
+// Database configuration.
 // These defaults match a standard local XAMPP installation.
 return [
     'host' => getenv('DB_HOST') ?: '127.0.0.1',

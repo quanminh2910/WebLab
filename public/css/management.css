@@ -80,7 +80,12 @@
 
 .management-page .management-table > :not(caption) > * > * { padding: 0.85rem; }
 .management-page .management-table caption { color: var(--management-muted); }
-.management-page .table-responsive { border-radius: 0.5rem; }
+.management-page .table-responsive {
+    position: relative;
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: 0.5rem;
+}
 .management-page .management-confirmation {
     max-width: 760px;
     border-left: 4px solid #a32838;
@@ -93,60 +98,14 @@
     background-color: var(--spa-primary-dark);
 }
 
-[data-theme="dark"] .management-page {
-    --management-panel: #292126;
-    --management-border: #806b76;
-    --management-muted: #cbbdc4;
-    --management-focus: #f0b4cf;
-}
-
-[data-theme="dark"] .management-page .form-control,
-[data-theme="dark"] .management-page .form-select,
-[data-theme="dark"] .management-page .form-check-input {
-    border-color: #a38a97;
-    background-color: #21191d;
-    color: var(--spa-text);
-}
-
-[data-theme="dark"] .management-page .form-select {
-    --bs-form-select-bg-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23eadfe4' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
-}
-
-[data-theme="dark"] .management-page .form-check-input:checked {
-    border-color: #c5759b;
-    background-color: #8a4c69;
-}
-
-[data-theme="dark"] .management-page .management-table {
-    --bs-table-striped-bg: #352830;
-    --bs-table-hover-bg: #432f3b;
-}
-
-[data-theme="dark"] .management-page .invalid-feedback { color: #ffb3b9; }
-[data-theme="dark"] .management-page .form-control.is-invalid,
-[data-theme="dark"] .management-page .form-select.is-invalid { border-color: #ffb3b9; }
-[data-theme="dark"] .management-page .alert-success {
-    --bs-alert-color: #c3efd8;
-    --bs-alert-bg: #20382c;
-    --bs-alert-border-color: #6da588;
-}
-
-[data-theme="dark"] .management-page .alert-danger {
-    --bs-alert-color: #ffd4d8;
-    --bs-alert-bg: #43252c;
-    --bs-alert-border-color: #c27c88;
-}
-
-[data-theme="dark"] .management-page .alert-warning {
-    --bs-alert-color: #ffe5ad;
-    --bs-alert-bg: #3d321e;
-    --bs-alert-border-color: #b99a5c;
-}
-
-[data-theme="dark"] .management-page .management-confirmation { border-left-color: #ffb3b9; }
-
 @media (max-width: 575.98px) {
     .management-page .management-panel { padding: 1rem; }
     .management-page .management-heading { align-items: flex-start; }
     .management-page .management-form .management-actions .btn { flex: 1 1 150px; }
 }
+
+/* Appointment status badges (Manage Appointments) */
+.status-badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+.status-booked { background: #dbeafe; color: #1e3a8a; }
+.status-completed { background: #dcfce7; color: #14532d; }
+.status-cancelled { background: #f3f4f6; color: #4b5563; }

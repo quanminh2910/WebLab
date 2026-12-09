@@ -1,22 +1,38 @@
+/* =========================================================================
+   MÂY SPA – MAIN STYLESHEET (used by every page, loaded after Bootstrap 5.3)
+   Bootstrap gives the grid, navbar, cards and buttons; this file only changes
+   colours, spacing and a few custom parts (favorites, time slots).
+
+   Order: colours → page layout → menu → home page → catalog and cards
+          → service page (times) → footer → phones → reduced motion
+          → specialists / about / contact → breadcrumbs
+   ========================================================================= */
+
+/* ---------- Colour variables ----------
+   Every colour of the brand is defined once here and used with var(--name),
+   so changing one value here recolours the whole site. */
 :root {
-    --spa-primary: #8a5870;
-    --spa-primary-dark: #6f4358;
-    --spa-heading: #49333f;
-    --spa-text: #5e5258;
-    --spa-surface: #fffaf7;
-    --spa-accent: #ead8df;
-    --featured-button-bg: #fff;
+    --spa-primary: #8a5870; /* buttons, links, selected time */
+    --spa-primary-dark: #6f4358; /* hover state of buttons, prices */
+    --spa-heading: #49333f; /* headings, navbar and footer background */
+    --spa-text: #5e5258; /* normal text */
+    --spa-surface: #fffaf7; /* page background */
+    --spa-accent: #ead8df; /* light borders */
+    --featured-button-bg: #fff; /* the button on the dark "featured service" panel */
     --featured-button-hover-bg: #f4dce5;
     --featured-button-text: #49333f;
     --featured-button-border: #fff;
 }
 
+/* ---------- Page layout ---------- */
 html {
-    scroll-behavior: smooth;
+    scroll-behavior: smooth; /* menu links like #items scroll smoothly instead of jumping */
 }
 
+/* body is a column: header, main, footer. main takes the free space,
+   so the footer stays at the bottom even on short pages. */
 body {
-    min-height: 100vh;
+    min-height: 100vh; /* at least the full screen height */
     display: flex;
     flex-direction: column;
     color: var(--spa-text);
@@ -25,9 +41,31 @@ body {
 }
 
 main {
-    flex: 1;
+    flex: 1; /* grow to fill the space between header and footer */
 }
 
+/* Long words (or long names typed by an admin) break instead of making the page scroll sideways */
+.service-card,
+.featured-content,
+main h1 {
+    overflow-wrap: anywhere;
+}
+
+/* "Skip to main content" link: hidden until a keyboard user presses Tab (Bootstrap's
+   visually-hidden-focusable), then shown in the top-left corner above everything. */
+.skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 1100; /* above the navbar */
+    padding: 0.65rem 1rem;
+    border: 2px solid currentColor;
+    border-radius: 0.35rem;
+    background: #fff;
+    color: #49333f;
+}
+
+/* Headings and the brand name use a serif font for a calm, elegant spa look */
 h1,
 h2,
 h3,
@@ -38,73 +76,83 @@ h5,
     font-family: Georgia, "Times New Roman", serif;
 }
 
+/* ---------- Navigation bar (views/partials/header.php) ---------- */
 .navbar.bg-dark {
-    background-color: var(--spa-heading) !important;
+    --bs-navbar-color: #eadfe4; /* Bootstrap variable: colour of the menu links */
+    background-color: var(--spa-heading) !important; /* !important beats Bootstrap's own bg-dark colour */
     box-shadow: 0 3px 16px rgb(73 51 63 / 18%);
 }
 
+/* Logo + "Mây Spa" side by side */
 .navbar-brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.65rem; /* space between logo and text */
     color: #fff !important;
     font-size: 1.35rem;
     letter-spacing: 0.03em;
 }
 
+/* Round white circle behind the logo */
 .site-logo {
     width: 48px;
     height: 48px;
-    flex-shrink: 0;
+    flex-shrink: 0; /* never squeezed smaller on narrow screens */
     padding: 4px;
-    border-radius: 50%;
+    border-radius: 50%; /* circle */
     background-color: #fff8fb;
-    object-fit: contain;
+    object-fit: contain; /* the whole logo stays visible */
 }
 
 .nav-link {
     border-radius: 0.35rem;
-    transition: color 0.2s ease, background-color 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease; /* fade on hover */
 }
 
+/* :focus-visible = focused with the keyboard (Tab), so keyboard users see where they are */
 .nav-link:hover,
 .nav-link:focus-visible {
-    background-color: rgb(255 255 255 / 10%);
+    background-color: rgb(255 255 255 / 10%); /* 10% white over the dark navbar */
 }
 
-.theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    border: 1px solid rgb(255 255 255 / 55%);
+/* Current page in the menu: a light pill, bold text, and a pink underline.
+   header.php adds class "active" when CURRENT_PAGE matches the link. */
+.navbar .nav-link.active {
+    color: #fff;
+    font-weight: 600;
+    background-color: rgb(255 255 255 / 16%);
+    box-shadow: inset 0 -3px 0 #f0b4cf; /* inset shadow at the bottom = underline */
+}
+
+/* Admin ▾ dropdown: the open page and the item being clicked */
+.navbar .dropdown-item.active,
+.navbar .dropdown-item:active {
+    background-color: var(--spa-primary);
     color: #fff;
 }
 
-.theme-toggle:hover,
-.theme-toggle:focus-visible {
-    border-color: #fff;
-    background-color: #fff;
-    color: var(--spa-heading);
-}
-
+/* ---------- Home page: hero banner ---------- */
 .hero-section {
     padding: 6rem 0 !important;
+    /* two backgrounds on top of each other: a soft white circle, then a pink→beige→green gradient */
     background:
         radial-gradient(circle at 15% 25%, rgb(255 255 255 / 80%) 0 8%, transparent 9%),
         linear-gradient(135deg, #f8ecef 0%, #efe4dc 55%, #e5ece5 100%);
 }
 
 .hero-section h1 {
-    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-size: clamp(2.25rem, 5vw, 4rem); /* grows with the screen width, but never below 2.25rem or above 4rem */
 }
 
 .hero-section .lead {
-    max-width: 700px;
-    margin: 1.25rem auto 1.75rem;
+    max-width: 700px; /* keep lines short enough to read */
+    margin: 1.25rem auto 1.75rem; /* auto left/right = centred */
 }
 
+/* ---------- Buttons: Bootstrap's blue replaced by the spa colour ---------- */
 .btn-primary {
+    --bs-btn-disabled-bg: var(--spa-primary); /* e.g. "Confirm appointment" before a time is chosen */
+    --bs-btn-disabled-border-color: var(--spa-primary);
     border-color: var(--spa-primary);
     background-color: var(--spa-primary);
 }
@@ -127,12 +175,14 @@ h5,
     color: #fff;
 }
 
+/* ---------- Home page: featured service panel ---------- */
 .featured-service {
     background-color: #f6efeb;
 }
 
+/* Dark rounded box: image on one side, text on the other */
 .featured-panel {
-    overflow: hidden;
+    overflow: hidden; /* the image is cut to the rounded corners */
     border-radius: 1.25rem;
     background-color: var(--spa-heading);
     box-shadow: 0 18px 45px rgb(73 51 63 / 20%);
@@ -143,11 +193,11 @@ h5,
     width: 100%;
     height: 100%;
     min-height: 350px;
-    object-fit: cover;
+    object-fit: cover; /* fill the box without stretching; extra parts are cropped */
 }
 
 .featured-content {
-    padding: clamp(2rem, 5vw, 4rem);
+    padding: clamp(2rem, 5vw, 4rem); /* more padding on wider screens */
 }
 
 .featured-content h2 {
@@ -156,6 +206,7 @@ h5,
     font-size: clamp(2rem, 4vw, 3rem);
 }
 
+/* Small "Featured Treatment" label above the title (shown in capitals by text-transform) */
 .featured-label {
     margin-bottom: 0.75rem;
     color: #f4dce5;
@@ -170,6 +221,7 @@ h5,
     font-weight: 700;
 }
 
+/* White button on the dark panel */
 .featured-content .btn-light {
     border-color: var(--featured-button-border);
     background-color: var(--featured-button-bg);
@@ -184,19 +236,27 @@ h5,
     color: var(--featured-button-text);
 }
 
+/* ---------- Home page: service catalog with AJAX search ---------- */
 #items {
     background-color: #fffdfb;
 }
 
+/* Search box + category buttons */
 .catalog-controls {
     max-width: 760px;
 }
 
-.catalog-controls .form-control:focus {
-    border-color: var(--spa-primary);
-    box-shadow: 0 0 0 0.25rem rgb(138 88 112 / 20%);
+#service-search-input {
+    flex: 1; /* the input takes the space left next to the Search button */
+    min-width: 0; /* allows it to shrink on phones instead of overflowing */
 }
 
+.catalog-controls .form-control:focus {
+    border-color: var(--spa-primary);
+    box-shadow: 0 0 0 0.25rem rgb(138 88 112 / 20%); /* spa-coloured focus ring instead of Bootstrap blue */
+}
+
+/* Selected category button (script.js toggles the "active" class) */
 .category-filter.active,
 .category-filter:hover,
 .category-filter:focus-visible {
@@ -205,17 +265,19 @@ h5,
     color: #fff;
 }
 
+/* "Showing 3 services." / "No services match your search." */
 .search-status {
-    min-height: 1.5rem;
+    min-height: 1.5rem; /* reserve the line so the cards don't jump when the message changes */
 }
 
 .service-card[hidden] {
-    display: none;
+    display: none; /* make sure the hidden attribute wins over Bootstrap's column display */
 }
 
+/* ---------- Cards (service cards and specialist cards) ---------- */
 .card {
-    position: relative;
-    overflow: hidden;
+    position: relative; /* lets the favorite ♡ button sit in the card's corner */
+    overflow: hidden; /* image follows the rounded corners */
     border: 0;
     border-radius: 1rem;
     box-shadow: 0 8px 28px rgb(73 51 63 / 10%);
@@ -223,16 +285,17 @@ h5,
 }
 
 .card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-5px); /* card lifts up a little on hover */
     box-shadow: 0 14px 34px rgb(73 51 63 / 17%);
 }
 
+/* ♡ / ♥ button in the top-right corner of a service card (favorites are saved in localStorage by script.js) */
 .favorite-button {
     position: absolute;
     top: 0.75rem;
     right: 0.75rem;
-    z-index: 2;
-    width: 2.75rem;
+    z-index: 2; /* above the card image */
+    width: 2.75rem; /* 44px: big enough to tap on a phone */
     height: 2.75rem;
     display: inline-flex;
     align-items: center;
@@ -249,25 +312,27 @@ h5,
 
 .favorite-button:hover,
 .favorite-button:focus-visible {
-    transform: scale(1.08);
+    transform: scale(1.08); /* grows slightly */
     background-color: #fff;
 }
 
+/* Service is a favorite (♥) */
 .favorite-button.is-favorite {
     border-color: #b24f78;
     background-color: #fff0f6;
     color: #a63f69;
 }
 
+/* "Swedish Massage added to favorites." message at the bottom of the screen (disappears after 2.5 s) */
 .favorite-status {
-    position: fixed;
+    position: fixed; /* stays in place while scrolling */
     left: 50%;
     bottom: 1.5rem;
     z-index: 1080;
     max-width: calc(100% - 2rem);
     margin: 0;
     padding: 0.75rem 1.1rem;
-    transform: translateX(-50%);
+    transform: translateX(-50%); /* left 50% + move back by half its width = centred */
     border-radius: 0.75rem;
     background-color: var(--spa-heading);
     box-shadow: 0 8px 28px rgb(0 0 0 / 25%);
@@ -276,7 +341,7 @@ h5,
 }
 
 .card-img-top {
-    height: 240px;
+    height: 240px; /* every card image has the same height */
     object-fit: cover;
 }
 
@@ -284,15 +349,61 @@ h5,
     padding: 1.5rem;
 }
 
+/* Price on the card */
 .card .fw-bold {
     color: var(--spa-primary-dark);
     font-size: 1.1rem;
 }
 
+/* ---------- Service page (views/item_details.php) ---------- */
 .item-detail-image {
     width: 100%;
     max-height: 500px;
     object-fit: cover;
+}
+
+/* Available start times returned by AJAX (availability.js builds one <li> per time) */
+.availability-times {
+    display: flex;
+    flex-wrap: wrap; /* times go onto the next line when there is no room */
+    gap: 0.4rem;
+    padding: 0;
+    list-style: none; /* no bullet points */
+}
+
+.availability-times li {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--spa-accent);
+    border-radius: 0.4rem;
+    font-variant-numeric: tabular-nums; /* all digits the same width, so times line up */
+}
+
+/* Logged in: each time is a radio button inside a label; the label gets the padding instead */
+.availability-times li:has(label) {
+    padding: 0;
+}
+
+.availability-times label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.65rem; /* the whole box is clickable, not just the small circle */
+    cursor: pointer;
+}
+
+.availability-times input {
+    accent-color: var(--spa-primary); /* radio button in the spa colour */
+}
+
+/* The chosen time: coloured border and bold text */
+.availability-times li:has(:checked) {
+    border-color: var(--spa-primary);
+    font-weight: 600;
+}
+
+/* Red border when the date is in the past (availability.js sets aria-invalid) */
+#visit-date[aria-invalid="true"] {
+    border: 2px solid #a42d43;
 }
 
 .detail-price {
@@ -300,8 +411,9 @@ h5,
     font-weight: 700;
 }
 
+/* ---------- Footer (views/partials/footer.php) ---------- */
 .site-footer.bg-dark {
-    background-color: var(--spa-heading) !important;
+    background-color: var(--spa-heading) !important; /* same colour as the navbar */
 }
 
 .site-footer .footer-brand {
@@ -310,6 +422,7 @@ h5,
     font-weight: 700;
 }
 
+/* Footer links (Google Maps, email, phone) in light pink */
 .site-footer a {
     color: #f4dce5;
 }
@@ -319,114 +432,32 @@ h5,
     color: #fff;
 }
 
-[data-theme="dark"] {
-    color-scheme: dark;
-    --spa-heading: #fff3f8;
-    --spa-text: #eadfe4;
-    --spa-surface: #181416;
-}
-
-[data-theme="dark"] body {
-    background-color: var(--spa-surface);
-}
-
-[data-theme="dark"] .navbar.bg-dark,
-[data-theme="dark"] .site-footer.bg-dark {
-    background-color: #21191d !important;
-}
-
-[data-theme="dark"] .theme-toggle:hover,
-[data-theme="dark"] .theme-toggle:focus-visible {
-    color: #21191d;
-}
-
-[data-theme="dark"] .hero-section {
-    background:
-        radial-gradient(circle at 15% 25%, rgb(255 255 255 / 7%) 0 8%, transparent 9%),
-        linear-gradient(135deg, #2c2026 0%, #211a1e 55%, #1d2823 100%);
-}
-
-[data-theme="dark"] .featured-service,
-[data-theme="dark"] #items {
-    background-color: #1f191c;
-}
-
-[data-theme="dark"] .featured-panel {
-    background-color: #2b2026;
-}
-
-[data-theme="dark"] .card {
-    background-color: #292126;
-    color: var(--spa-text);
-    box-shadow: 0 8px 28px rgb(0 0 0 / 28%);
-}
-
-[data-theme="dark"] .card:hover {
-    box-shadow: 0 14px 34px rgb(0 0 0 / 38%);
-}
-
-[data-theme="dark"] .card .fw-bold,
-[data-theme="dark"] .detail-price {
-    color: #f0b4cf;
-}
-
-[data-theme="dark"] .text-muted {
-    color: #cbbdc4 !important;
-}
-
-[data-theme="dark"] .form-control {
-    border-color: #6d5963;
-    background-color: #292126;
-    color: var(--spa-text);
-}
-
-[data-theme="dark"] .form-control::placeholder {
-    color: #bcaeb5;
-}
-
-[data-theme="dark"] .btn-outline-primary {
-    border-color: #d89ab7;
-    color: #f0b4cf;
-}
-
-[data-theme="dark"] .btn-outline-secondary {
-    border-color: #a9949e;
-    color: #e9dce2;
-}
-
-[data-theme="dark"] .category-filter.active,
-[data-theme="dark"] .category-filter:hover,
-[data-theme="dark"] .category-filter:focus-visible,
-[data-theme="dark"] .btn-outline-primary:hover,
-[data-theme="dark"] .btn-outline-primary:focus-visible {
-    border-color: #b8688e;
-    background-color: #8a4c69;
-    color: #fff;
-}
-
-[data-theme="dark"] .favorite-button {
-    border-color: #7b626e;
-    background-color: rgb(41 33 38 / 94%);
-    color: #f0b4cf;
-}
-
-[data-theme="dark"] .favorite-button:hover,
-[data-theme="dark"] .favorite-button:focus-visible {
-    background-color: #392b32;
-}
-
-[data-theme="dark"] .favorite-button.is-favorite {
-    border-color: #d581a8;
-    background-color: #4b2b3a;
-    color: #ffc6df;
-}
-
-[data-theme="dark"] .favorite-status {
-    background-color: #f3e5eb;
-    color: #2a2025;
-}
-
+/* =========================================================================
+   PHONES (screens narrower than 576px, Bootstrap's "sm" breakpoint)
+   Bootstrap's grid already stacks the cards in one column; this only shrinks
+   a few things and makes buttons easier to tap.
+   ========================================================================= */
 @media (max-width: 575.98px) {
+    .navbar-brand {
+        gap: 0.45rem;
+        max-width: calc(100% - 4rem); /* leave room for the ☰ menu button */
+        margin-right: 0.25rem;
+        font-size: 1.1rem;
+        white-space: normal; /* the name may wrap instead of pushing the ☰ button off screen */
+    }
+
+    .site-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* 44px is the recommended minimum size for something you tap with a finger */
+    .catalog-controls .btn,
+    #availability-form :is(.form-control, .form-select, .btn),
+    .availability-times label {
+        min-height: 44px;
+    }
+
     .hero-section {
         padding: 4rem 0 !important;
     }
@@ -440,6 +471,7 @@ h5,
     }
 }
 
+/* Users who turned on "reduce motion" in their operating system get no animations */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -451,4 +483,54 @@ h5,
     .favorite-button {
         transition: none;
     }
+}
+
+/* ---------- Specialists page (views/specialists.php) ---------- */
+.specialist-photo {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%; /* round portrait */
+    border: 3px solid var(--spa-accent);
+}
+
+/* The specialization under the name, e.g. "Massage Specialist" (staff.specialization) */
+.specialist-role {
+    color: var(--spa-primary);
+    font-weight: 600;
+}
+
+/* ---------- About and Contact pages ---------- */
+/* White box around the address, hours and booking form */
+.info-panel {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background-color: #fff;
+    border: 1px solid var(--spa-accent);
+    border-radius: 1rem;
+}
+
+.info-panel h2,
+.info-panel h3,
+.info-panel dt {
+    color: var(--spa-heading);
+}
+
+/* dt/dd = label and value pairs, e.g. "Phone" → number */
+.info-panel dd {
+    margin-bottom: 1rem;
+}
+
+/* ---------- Breadcrumbs (views/partials/breadcrumbs.php) ---------- */
+.breadcrumb-nav {
+    margin-bottom: 1.5rem;
+    font-size: 0.925rem;
+}
+
+.breadcrumb-nav a {
+    color: var(--spa-primary);
+}
+
+/* The last crumb = the current page (not a link) */
+.breadcrumb-nav .breadcrumb-item.active {
+    color: var(--spa-text);
 }
